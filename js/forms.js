@@ -9,7 +9,7 @@
     console.log('📋 Инициализация обработки форм');
     
     // ============ КОНСТАНТЫ И НАСТРОЙКИ ============
-    const TELEGRAM_CHAT_ID = '+79581118514';
+    const TELEGRAM_CHAT_ID = '+79650099647';
     const DEFAULT_EMAIL = 'matservice@yandex.ru';
     
     // ============ УТИЛИТНЫЕ ФУНКЦИИ ============
