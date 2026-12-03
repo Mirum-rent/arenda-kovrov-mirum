@@ -106,7 +106,7 @@ Progressive Web App (PWA) для расчета стоимости аренды 
 ## 🆘 Поддержка
 
 ### Контакты
-- Telegram: @+79581118514
+- Telegram: @+79650099647
 - Email: matservice@yandex.ru
 - Основной сайт: https://arenda-kovrov-mirum.ru/
 

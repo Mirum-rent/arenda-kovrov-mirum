@@ -1118,7 +1118,14 @@
                 border-color: #4a6572;
             }
         }
-    </style>
+    
+.contact-number { display: inline-block; white-space: nowrap; }
+.contact-number .number-dial { display: none; }
+@media (hover: none) and (pointer: coarse), (max-width: 767px) {
+    .contact-number .number-text { display: none; }
+    .contact-number .number-dial { display: inline; color: inherit; }
+}
+</style>
     
     <!-- Иконки Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -1455,9 +1462,6 @@
                             <button class="btn btn-telegram" id="sendTenderToTelegram">
                                 <i class="fab fa-telegram"></i> Отправить в Telegram
                             </button>
-                            <button class="btn btn-email" id="sendTenderToEmail">
-                                <i class="fas fa-envelope"></i> Отправить на Email
-                            </button>
                         </div>
                     </div>
                 </div>
@@ -1505,19 +1509,13 @@
                     <div class="contact-item">
                         <i class="fab fa-telegram contact-icon telegram"></i>
                         <div class="contact-label">Telegram</div>
-                        <div class="contact-value">@+79581118514</div>
+                        <a class="contact-value" href="https://t.me/+79650099647">Telegram</a>
                     </div>
                     
                     <div class="contact-item">
                         <i class="fas fa-phone contact-icon phone"></i>
                         <div class="contact-label">Телефон</div>
-                        <div class="contact-value">+7 (958) 111-85-14</div>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <i class="fas fa-envelope contact-icon email"></i>
-                        <div class="contact-label">Email</div>
-                        <div class="contact-value">matservice@yandex.ru</div>
+                        <div class="contact-value"><span class="contact-number"><span class="number-text">+7 (965) 009-96-47</span><a class="number-dial" href="tel:+79650099647">+7 (965) 009-96-47</a></span></div>
                     </div>
                     
                     <div class="contact-item">
@@ -2754,9 +2752,6 @@
                         <button class="btn btn-telegram" id="sendToTelegram">
                             <i class="fab fa-telegram"></i> Отправить в Telegram
                         </button>
-                        <button class="btn btn-email" id="sendToEmail">
-                            <i class="fas fa-envelope"></i> Отправить на Email
-                        </button>
                         <button class="btn btn-secondary" id="addPositionBtn">
                             <i class="fas fa-plus-circle"></i> Добавить позицию
                         </button>
@@ -3011,8 +3006,8 @@
             message += `• Контактное лицо (ФИО, телефон) для связи с курьером\n\n`;
             
             message += `📞 *Контакты:*\n`;
-            message += `Telegram: @+79581118514\n`;
-            message += `Телефон: +7 (958) 111-85-14\n`;
+            message += `Telegram: @+79650099647\n`;
+            message += `Телефон: +7 (965) 009-96-47\n`;
             message += `Email: matservice@yandex.ru\n`;
             message += `Сайт: https://arenda-kovrov-mirum.ru/\n\n`;
             
@@ -3029,7 +3024,7 @@
             try {
                 const successful = document.execCommand('copy');
                 if (successful) {
-                    const telegramUrl = `https://t.me/+79581118514`;
+                    const telegramUrl = `https://t.me/+79650099647`;
                     window.open(telegramUrl, '_blank');
                     
                     setTimeout(() => {
@@ -3037,13 +3032,13 @@
                     }, 1000);
                 } else {
                     const encodedMessage = encodeURIComponent(message);
-                    const fallbackUrl = `https://t.me/+79581118514?text=${encodedMessage}`;
+                    const fallbackUrl = `https://t.me/+79650099647?text=${encodedMessage}`;
                     window.open(fallbackUrl, '_blank');
                 }
             } catch (err) {
                 console.error('Ошибка:', err);
                 const encodedMessage = encodeURIComponent(message);
-                const fallbackUrl = `https://t.me/+79581118514?text=${encodedMessage}`;
+                const fallbackUrl = `https://t.me/+79650099647?text=${encodedMessage}`;
                 window.open(fallbackUrl, '_blank');
             } finally {
                 document.body.removeChild(tempTextArea);
@@ -3095,8 +3090,8 @@
             body += `• Контактное лицо (ФИО, телефон) для связи с курьером\n\n`;
             
             body += `Контакты:\n`;
-            body += `Telegram: @+79581118514\n`;
-            body += `Телефон: +7 (958) 111-85-14\n`;
+            body += `Telegram: @+79650099647\n`;
+            body += `Телефон: +7 (965) 009-96-47\n`;
             body += `Email: matservice@yandex.ru\n`;
             body += `Сайт: https://arenda-kovrov-mirum.ru/\n\n`;
             
@@ -3151,8 +3146,8 @@
                 message += `• Контактное лицо (ФИО, телефон) для связи с курьером\n\n`;
                 
                 message += `📞 *Контакты:*\n`;
-                message += `Telegram: @+79581118514\n`;
-                message += `Телефон: +7 (958) 111-85-14\n`;
+                message += `Telegram: @+79650099647\n`;
+                message += `Телефон: +7 (965) 009-96-47\n`;
                 message += `Email: matservice@yandex.ru\n\n`;
                 
                 message += `_Сгенерировано в PWA приложении МИРУМ ${new Date().toLocaleDateString('ru-RU')}_`;
@@ -3168,7 +3163,7 @@
                 try {
                     const successful = document.execCommand('copy');
                     if (successful) {
-                        const telegramUrl = `https://t.me/+79581118514`;
+                        const telegramUrl = `https://t.me/+79650099647`;
                         window.open(telegramUrl, '_blank');
                         
                         setTimeout(() => {
@@ -3176,13 +3171,13 @@
                         }, 1000);
                     } else {
                         const encodedMessage = encodeURIComponent(message);
-                        const fallbackUrl = `https://t.me/+79581118514?text=${encodedMessage}`;
+                        const fallbackUrl = `https://t.me/+79650099647?text=${encodedMessage}`;
                         window.open(fallbackUrl, '_blank');
                     }
                 } catch (err) {
                     console.error('Ошибка:', err);
                     const encodedMessage = encodeURIComponent(message);
-                    const fallbackUrl = `https://t.me/+79581118514?text=${encodedMessage}`;
+                    const fallbackUrl = `https://t.me/+79650099647?text=${encodedMessage}`;
                     window.open(fallbackUrl, '_blank');
                 } finally {
                     document.body.removeChild(tempTextArea);
@@ -3238,8 +3233,8 @@
                 body += `• Контактное лицо (ФИО, телефон) для связи с курьером\n\n`;
                 
                 body += `Контакты:\n`;
-                body += `Telegram: @+79581118514\n`;
-                body += `Телефон: +7 (958) 111-85-14\n`;
+                body += `Telegram: @+79650099647\n`;
+                body += `Телефон: +7 (965) 009-96-47\n`;
                 body += `Email: matservice@yandex.ru\n\n`;
                 
                 body += `Сгенерировано в PWA приложении МИРУМ ${new Date().toLocaleDateString('ru-RU')}`;
