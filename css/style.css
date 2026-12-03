@@ -1508,3 +1508,10 @@ section {
         color: #000 !important;
     }
 }
+
+.contact-number { display: inline-block; white-space: nowrap; }
+.contact-number .number-dial { display: none; }
+@media (hover: none) and (pointer: coarse), (max-width: 767px) {
+    .contact-number .number-text { display: none; }
+    .contact-number .number-dial { display: inline; color: inherit; }
+}
