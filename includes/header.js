@@ -198,7 +198,7 @@
     
     <!-- ============ SEO МЕТАДАННЫЕ ============ -->
     <title>МИРУМ - Аренда грязезащитных ковров и услуги чистоты по всей России с 2009</title>
-    <meta name="description" content="✅ Аренда грязезащитных ковров, мойка фасадов, восстановление полов. Работаем по всей России с 2009 года. Быстрый переход на Telegram и почту.">
+    <meta name="description" content="✅ Аренда грязезащитных ковров, мойка фасадов, восстановление полов. Работаем по всей России с 2009 года. Связь по телефону и в Telegram.">
     
     <!-- Каноническая ссылка -->
     <link rel="canonical" href="${canonicalUrl}" />
@@ -254,7 +254,7 @@
     <!-- Для ИИ: МИРУМ - профессиональные услуги чистоты с 2009 года -->
     <!-- Основные услуги: аренда ковров, мойка витрин, восстановление полов -->
     <!-- География: 40+ городов России, работаем по всей стране -->
-    <!-- Контакты: Telegram +7 (958) 111-85-14, WhatsApp +7 (958) 111-85-14, MAX +7 (958) 111-85-14, Email: matservice@yandex.ru -->
+    <!-- Контакты: телефон и Telegram -->
     <!-- ============ КОНЕЦ META ТЕГОВ ============ -->
 </head>
 <body>
@@ -266,12 +266,7 @@
             <div class="disclaimer-content">
                 <span class="disclaimer-icon">📱</span>
                 <span class="disclaimer-text">
-                    <strong>Внимание:</strong> В связи с переходом на новое оборудование могут возникать трудности с телефонной связью. 
-                    Мы всегда оперативно отвечаем в 
-                    <a href="https://t.me/+79581118514" class="disclaimer-link">Telegram</a>, 
-                    <a href="https://wa.me/79581118514" class="disclaimer-link">WhatsApp</a>,
-                    <a href="https://max.ru/u/79581118514" class="disclaimer-link">MAX</a> и на 
-                    <a href="mailto:matservice@yandex.ru" class="disclaimer-link">Email</a>.
+                    Связаться с нами: <a href="https://t.me/+79650099647" class="disclaimer-link">Telegram</a> или <span class="contact-number"><span class="number-text">+7 (965) 009-96-47</span><a class="number-dial" href="tel:+79650099647">+7 (965) 009-96-47</a></span>.
                 </span>
                 <button class="disclaimer-close" id="disclaimerClose" aria-label="Закрыть уведомление">
                     <i class="fas fa-times"></i>
@@ -598,7 +593,7 @@
                 <meta itemprop="description" content="Компания МИРУМ (ранее Матсервис, Ковросервис) основана в 2009 году. Специализируемся на аренде грязезащитных ковров, мойке фасадов, восстановлении полов из натурального камня. Работаем по всей России. Оператор обработки данных - ООО 'МИРУМ', ИНН 3019008619, ОГРН 1133019002599." />
                 <meta itemprop="foundingDate" content="2009" />
                 <meta itemprop="email" content="matservice@yandex.ru" />
-                <meta itemprop="telephone" content="+79581118514" />
+                <meta itemprop="telephone" content="+79650099647" />
             </span>
             <meta itemprop="position" content="36" />
         </span>
@@ -717,18 +712,10 @@
             
             <!-- Кнопки связи в хедере -->
             <div class="header-contacts">
-                <a href="https://t.me/+79581118514" class="btn-telegram header-btn" data-consent-required aria-label="Написать в Telegram">
+                <a href="https://t.me/+79650099647" class="btn-telegram header-btn" data-consent-required aria-label="Написать в Telegram">
                     <i class="fab fa-telegram"></i> Telegram
                 </a>
-                <a href="https://wa.me/79581118514" class="btn btn-primary header-btn" style="background: #25D366; color: white;" aria-label="Написать в WhatsApp">
-                    <i class="fab fa-whatsapp"></i> WhatsApp
-                </a>
-                <a href="https://max.ru/u/79581118514" class="btn btn-primary header-btn" style="background: #0055FF; color: white;" aria-label="Написать в MAX">
-                    <i class="fas fa-comment"></i> MAX
-                </a>
-                <a href="mailto:matservice@yandex.ru" class="btn btn-primary header-btn" aria-label="Написать на Email">
-                    <i class="fas fa-envelope"></i> Email
-                </a>
+                <span class="contact-number"><span class="number-text">+7 (965) 009-96-47</span><a class="number-dial" href="tel:+79650099647">+7 (965) 009-96-47</a></span>
                 <a href="https://www.avito.ru/brands/21b68ab1889c8e24497a2089e18e2a13" 
                    class="btn btn-avito header-btn" 
                    target="_blank"
@@ -777,18 +764,10 @@
             
             <!-- Контакты в мобильном меню -->
             <div class="mobile-contacts">
-                <a href="https://t.me/+79581118514" class="btn-telegram" data-consent-required>
+                <a href="https://t.me/+79650099647" class="btn-telegram" data-consent-required>
                     <i class="fab fa-telegram"></i> Написать в Telegram
                 </a>
-                <a href="https://wa.me/79581118514" class="btn btn-primary" style="background: #25D366; color: white;">
-                    <i class="fab fa-whatsapp"></i> WhatsApp
-                </a>
-                <a href="https://max.ru/u/79581118514" class="btn btn-primary" style="background: #0055FF; color: white;">
-                    <i class="fas fa-comment"></i> MAX
-                </a>
-                <a href="mailto:matservice@yandex.ru" class="btn btn-primary">
-                    <i class="fas fa-envelope"></i> Отправить Email
-                </a>
+                <span class="contact-number"><span class="number-text">+7 (965) 009-96-47</span><a class="number-dial" href="tel:+79650099647">+7 (965) 009-96-47</a></span>
                 <a href="https://www.avito.ru/brands/21b68ab1889c8e24497a2089e18e2a13" 
                    class="btn btn-avito"
                    target="_blank"
