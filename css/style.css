@@ -1515,3 +1515,60 @@ section {
     .contact-number .number-text { display: none; }
     .contact-number .number-dial { display: inline; color: inherit; }
 }
+
+/* Phone beside the Telegram action in contact rows. */
+:is(.btn, .btn-telegram) + .contact-number {
+    display: inline-flex;
+    align-items: stretch;
+    justify-content: center;
+    align-self: stretch;
+    max-width: 100%;
+    border: 2px solid #2c5aa0;
+    border-radius: 50px;
+    background: #fff;
+    color: #23497f;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+}
+
+:is(.btn, .btn-telegram) + .contact-number > :is(.number-text, .number-dial) {
+    align-content: center;
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 18px;
+    border-radius: inherit;
+    color: inherit;
+    text-decoration: none;
+}
+
+.header-contacts .contact-number {
+    align-self: center;
+    border-radius: var(--border-radius);
+    font-size: .85rem;
+}
+
+.header-contacts .contact-number > :is(.number-text, .number-dial) {
+    min-height: 34px;
+    padding: 6px 10px;
+}
+
+.mobile-contacts .contact-number {
+    width: 100%;
+    border-radius: 8px;
+}
+
+@media (hover: none) and (pointer: coarse), (max-width: 767px) {
+    :is(.btn, .btn-telegram) + .contact-number > .number-dial {
+        display: grid;
+        place-items: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-buttons .contact-number {
+        align-self: center;
+        width: 100%;
+        max-width: 300px;
+    }
+}
