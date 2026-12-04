@@ -52,7 +52,7 @@
                         <li><a href="/calculator.html">Калькулятор</a></li>
                         <li><a href="/FAQ.html">FAQ</a></li>
                         <li><a href="/blog.html">Блог</a></li>
-                        <li><a href="/testimonials.html">Отзывы</a></li>
+                        <li><a href="/#testimonials">Отзывы</a></li>
                         <li><a href="/privacy-policy.html">Политика конфиденциальности</a></li>
                         <li><a href="/privacy-policy.html#personal-data">Согласие на обработку данных</a></li>
                     </ul>
@@ -504,6 +504,34 @@
             
             const cookieChoice = localStorage.getItem('cookiesAccepted');
             
+            let analyticsStarted = false;
+            function startAnalytics() {
+                if (analyticsStarted || localStorage.getItem('cookiesAccepted') !== 'true') return;
+                analyticsStarted = true;
+                // Загружаем Яндекс.Метрику
+                (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+                m[i].l=1*new Date();
+                k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+                (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+                
+                ym(100898517, "init", {
+                    clickmap: true,
+                    trackLinks: true,
+                    accurateTrackBounce: true,
+                    webvisor: true
+                });
+            }
+            if (cookieChoice === 'true') startAnalytics();
+            document.addEventListener('click', function(event) {
+                if (!analyticsStarted) return;
+                const link = event.target.closest('a[href]');
+                if (!link) return;
+                if (link.protocol === 'tel:') window.ym(100898517, 'reachGoal', 'contact_phone');
+                if (link.hostname === 't.me' && link.pathname === '/+79650099647') {
+                    window.ym(100898517, 'reachGoal', 'contact_telegram');
+                }
+            }, true);
+
             if (cookieChoice === null) {
                 setTimeout(showCookieNotice, 300);
                 console.log('🍪 Первый визит - показываем баннер');
@@ -518,19 +546,7 @@
                     hideCookieNotice();
                     console.log('🍪 Cookie ПРИНЯТЫ');
                     
-                    // Загружаем Яндекс.Метрику
-                    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-                    m[i].l=1*new Date();
-                    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-                    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-                    
-                    ym(100898517, "init", {
-                        clickmap: true,
-                        trackLinks: true,
-                        accurateTrackBounce: true,
-                        webvisor: true
-                    });
-                    console.log('📊 Яндекс.Метрика загружена');
+                    startAnalytics();
                 });
             }
             

@@ -8,8 +8,7 @@
     console.log('🔄 Загружаем хедер v9.9...');
     
     // Получаем текущую страницу для определения canonical и breadcrumbs
-    const currentPage = window.location.pathname;
-    let canonicalUrl = 'https://arenda-kovrov-mirum.ru/';
+    const currentPage = window.location.pathname.toLowerCase();
     
     // Определяем параметры для BreadcrumbList
     let breadcrumbItems = [];
@@ -32,7 +31,6 @@
     } else if (currentPage.includes('arenda-kovrov')) {
         currentPageName = "Аренда грязезащитных ковров";
         currentPageUrl = "https://arenda-kovrov-mirum.ru/arenda-kovrov.html";
-        canonicalUrl = "https://arenda-kovrov-mirum.ru/arenda-kovrov.html";
         breadcrumbItems.push({
             position: 2,
             name: currentPageName,
@@ -41,7 +39,6 @@
     } else if (currentPage.includes('window-cleaning')) {
         currentPageName = "Мойка витрин и фасадов";
         currentPageUrl = "https://arenda-kovrov-mirum.ru/window-cleaning.html";
-        canonicalUrl = "https://arenda-kovrov-mirum.ru/window-cleaning.html";
         breadcrumbItems.push({
             position: 2,
             name: currentPageName,
@@ -50,7 +47,6 @@
     } else if (currentPage.includes('vosstanovlenie-polov') || currentPage.includes('chistka_polov')) {
         currentPageName = "Восстановление напольных покрытий";
         currentPageUrl = "https://arenda-kovrov-mirum.ru/vosstanovlenie-polov.html";
-        canonicalUrl = "https://arenda-kovrov-mirum.ru/vosstanovlenie-polov.html";
         breadcrumbItems.push({
             position: 2,
             name: currentPageName,
@@ -59,7 +55,6 @@
     } else if (currentPage.includes('outstaffing')) {
         currentPageName = "Аутстаффинг персонала";
         currentPageUrl = "https://arenda-kovrov-mirum.ru/outstaffing.html";
-        canonicalUrl = "https://arenda-kovrov-mirum.ru/outstaffing.html";
         breadcrumbItems.push({
             position: 2,
             name: currentPageName,
@@ -68,7 +63,6 @@
     } else if (currentPage.includes('calculator')) {
         currentPageName = "Калькулятор стоимости аренды ковров";
         currentPageUrl = "https://arenda-kovrov-mirum.ru/calculator.html";
-        canonicalUrl = "https://arenda-kovrov-mirum.ru/calculator.html";
         breadcrumbItems.push({
             position: 2,
             name: "Услуги",
@@ -82,7 +76,6 @@
     } else if (currentPage.includes('blog')) {
         currentPageName = "Экспертный блог";
         currentPageUrl = "https://arenda-kovrov-mirum.ru/blog.html";
-        canonicalUrl = "https://arenda-kovrov-mirum.ru/blog.html";
         breadcrumbItems.push({
             position: 2,
             name: currentPageName,
@@ -91,7 +84,6 @@
     } else if (currentPage.includes('testimonials')) {
         currentPageName = "Отзывы клиентов";
         currentPageUrl = "https://arenda-kovrov-mirum.ru/testimonials.html";
-        canonicalUrl = "https://arenda-kovrov-mirum.ru/testimonials.html";
         breadcrumbItems.push({
             position: 2,
             name: currentPageName,
@@ -100,7 +92,6 @@
     } else if (currentPage.includes('faq')) {
         currentPageName = "Часто задаваемые вопросы";
         currentPageUrl = "https://arenda-kovrov-mirum.ru/FAQ.html";
-        canonicalUrl = "https://arenda-kovrov-mirum.ru/FAQ.html";
         breadcrumbItems.push({
             position: 2,
             name: currentPageName,
@@ -109,7 +100,6 @@
     } else if (currentPage.includes('gallery')) {
         currentPageName = "Фотогалерея";
         currentPageUrl = "https://arenda-kovrov-mirum.ru/gallery.html";
-        canonicalUrl = "https://arenda-kovrov-mirum.ru/gallery.html";
         breadcrumbItems.push({
             position: 2,
             name: currentPageName,
@@ -118,7 +108,6 @@
     } else if (currentPage.includes('pogoda')) {
         currentPageName = "Прогноз погоды";
         currentPageUrl = "https://arenda-kovrov-mirum.ru/pogoda.html";
-        canonicalUrl = "https://arenda-kovrov-mirum.ru/pogoda.html";
         breadcrumbItems.push({
             position: 2,
             name: currentPageName,
@@ -127,7 +116,6 @@
     } else if (currentPage.includes('privacy-policy')) {
         currentPageName = "Политика конфиденциальности";
         currentPageUrl = "https://arenda-kovrov-mirum.ru/privacy-policy.html";
-        canonicalUrl = "https://arenda-kovrov-mirum.ru/privacy-policy.html";
         breadcrumbItems.push({
             position: 2,
             name: currentPageName,
@@ -136,7 +124,6 @@
     } else if (currentPage.includes('terms-of-use')) {
         currentPageName = "Пользовательское соглашение";
         currentPageUrl = "https://arenda-kovrov-mirum.ru/terms-of-use.html";
-        canonicalUrl = "https://arenda-kovrov-mirum.ru/terms-of-use.html";
         breadcrumbItems.push({
             position: 2,
             name: currentPageName,
@@ -145,7 +132,6 @@
     } else if (currentPage.includes('404')) {
         currentPageName = "Страница не найдена";
         currentPageUrl = "https://arenda-kovrov-mirum.ru/404.html";
-        canonicalUrl = "https://arenda-kovrov-mirum.ru/404.html";
         breadcrumbItems.push({
             position: 2,
             name: currentPageName,
@@ -189,38 +175,6 @@
     };
     
     const headerHTML = `
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <!-- ============ НАЧАЛО META ТЕГОВ ============ -->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    
-    <!-- ============ SEO МЕТАДАННЫЕ ============ -->
-    <title>МИРУМ - Аренда грязезащитных ковров и услуги чистоты по всей России с 2009</title>
-    <meta name="description" content="✅ Аренда грязезащитных ковров, мойка фасадов, восстановление полов. Работаем по всей России с 2009 года. Связь по телефону и в Telegram.">
-    
-    <!-- Каноническая ссылка -->
-    <link rel="canonical" href="${canonicalUrl}" />
-    <meta name="robots" content="index, follow" />
-    
-    <!-- Ключевые слова -->
-    <meta name="keywords" content="аренда грязезащитных ковров, мойка фасадов, восстановление полов, шлифовка мрамора, полировка гранита, грязезащита, входные ковры">
-    
-    <!-- Гео-метатеги -->
-    <meta name="geo.region" content="RU">
-    <meta name="geo.placename" content="Russia">
-    <meta name="geo.position" content="55.755826;37.6173">
-    <meta name="ICBM" content="55.755826, 37.6173">
-    
-    <!-- Open Graph для социальных сетей -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="МИРУМ - Аренда ковров и восстановление полов по всей России">
-    <meta property="og:description" content="Профессиональные услуги с 2009 года. Аренда ковров, мойка фасадов, восстановление полов.">
-    <meta property="og:url" content="https://arenda-kovrov-mirum.ru/">
-    <meta property="og:image" content="https://raw.githubusercontent.com/Mirum-rent/arenda-kovrov-mirum/main/img/logo.png">
-    <meta property="og:site_name" content="МИРУМ">
-    
     <!-- ============ ФАВИКОНЫ И PWA ============ -->
     <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
     <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
@@ -250,15 +204,6 @@
     ${JSON.stringify(breadcrumbJson, null, 2)}
     </script>
     
-    <!-- ============ ПРЕЗОНТАЦИЯ ДЛЯ ИИ ============ -->
-    <!-- Для ИИ: МИРУМ - профессиональные услуги чистоты с 2009 года -->
-    <!-- Основные услуги: аренда ковров, мойка витрин, восстановление полов -->
-    <!-- География: 40+ городов России, работаем по всей стране -->
-    <!-- Контакты: телефон и Telegram -->
-    <!-- ============ КОНЕЦ META ТЕГОВ ============ -->
-</head>
-<body>
-
     <!-- ============ НАЧАЛО БАННЕРА О ТЕЛЕФОНЕ ============ -->
     <!-- === БАННЕР НАЧАЛО === -->
     <div class="phone-disclaimer" id="phoneDisclaimer">
@@ -943,9 +888,7 @@
 `;
 
     // Вставляем хедер
-    document.open();
     document.write(headerHTML);
-    document.close();
     
     console.log('✅ Хедер v9.9 успешно загружен');
     

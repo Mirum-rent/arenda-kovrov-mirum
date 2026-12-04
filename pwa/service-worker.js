@@ -1,5 +1,5 @@
 // service-worker.js для PWA приложения МИРУМ
-const CACHE_NAME = 'mirum-calculator-pwa-v5-2026-12-03';
+const CACHE_NAME = 'mirum-calculator-pwa-v6-2026-12-04';
 const urlsToCache = [
   '/pwa/mirum-pwa.html',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',

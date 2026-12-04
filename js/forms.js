@@ -170,7 +170,7 @@
         
         if (success) {
             formElement.reset();
-            showSuccess('Заявка отправлена! Свяжемся с вами, как можно скорее.');
+            showSuccess('Чтобы передать заявку, отправьте подготовленное сообщение в Telegram.');
             
             // Отправляем в аналитику
             if (typeof ym !== 'undefined') {
