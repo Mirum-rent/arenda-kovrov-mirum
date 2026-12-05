@@ -1426,37 +1426,7 @@
                         <div id="tenderPositions"></div>
                         
                         <div class="total-amount">
-                            Общая стоимость: <span id="tenderTotalValue">0</span>
-                        </div>
-                        
-                        <!-- Переключатель НДС для тендера -->
-                        <div class="vat-toggle">
-                            <div class="vat-toggle-header">
-                                <div>
-                                    <div class="vat-title">Расчет с НДС 22%</div>
-                                    <div class="vat-description">Мы можем работать с НДС 22%. Хотите сделать расчет?</div>
-                                </div>
-                                <label class="switch">
-                                    <input type="checkbox" id="tenderVatToggle">
-                                    <span class="slider"></span>
-                                </label>
-                            </div>
-                            
-                            <!-- Детализация НДС для тендера -->
-                            <div class="vat-details" id="tenderVatDetails">
-                                <div class="vat-row">
-                                    <span>Стоимость без НДС:</span>
-                                    <span id="tenderWithoutVat">0</span>
-                                </div>
-                                <div class="vat-row">
-                                    <span>НДС 22%:</span>
-                                    <span id="tenderVatAmount">0</span>
-                                </div>
-                                <div class="vat-row">
-                                    <span>Итого с НДС:</span>
-                                    <span id="tenderWithVat">0</span>
-                                </div>
-                            </div>
+                            Общая стоимость без НДС: <span id="tenderTotalValue">0</span>
                         </div>
                         
                         <div class="action-buttons">
@@ -1545,11 +1515,9 @@
         // ============================================
         // КОНСТАНТЫ И ПЕРЕМЕННЫЕ
         // ============================================
-        const VAT_RATE = 0.22;
         const CACHE_VERSION = 'mirum-pwa-v4-2026-02-20';
         
         let positions = [];
-        let includeVAT = false;
         let shouldAutoAdd = true;
         let deferredPrompt = null;
         let currentTab = 'standard';
@@ -2690,8 +2658,6 @@
                 }
             });
             
-            const vatAmount = includeVAT ? totalCostWithoutVAT * VAT_RATE : 0;
-            const totalWithVAT = includeVAT ? totalCostWithoutVAT + vatAmount : totalCostWithoutVAT;
             const regionDisplay = allSameRegion ? firstRegion : 'Разные регионы';
             
             totalResult.innerHTML = `
@@ -2717,37 +2683,7 @@
                     </div>
                     
                     <div class="total-amount">
-                        ${formatPrice(totalCostWithoutVAT)}
-                    </div>
-                    
-                    <!-- Переключатель НДС -->
-                    <div class="vat-toggle">
-                        <div class="vat-toggle-header">
-                            <div>
-                                <div class="vat-title">Расчет с НДС 22%</div>
-                                <div class="vat-description">Мы можем работать с НДС. Хотите сделать расчет?</div>
-                            </div>
-                            <label class="switch">
-                                <input type="checkbox" id="vatToggle" ${includeVAT ? 'checked' : ''}>
-                                <span class="slider"></span>
-                            </label>
-                        </div>
-                        
-                        <!-- Детализация НДС -->
-                        <div class="vat-details ${includeVAT ? 'show' : ''}" id="vatDetails">
-                            <div class="vat-row">
-                                <span>Стоимость без НДС:</span>
-                                <span>${formatPrice(totalCostWithoutVAT)}</span>
-                            </div>
-                            <div class="vat-row">
-                                <span>НДС 22%:</span>
-                                <span>${formatPrice(vatAmount)}</span>
-                            </div>
-                            <div class="vat-row">
-                                <span>Итого с НДС:</span>
-                                <span>${formatPrice(totalWithVAT)}</span>
-                            </div>
-                        </div>
+                        ${formatPrice(totalCostWithoutVAT)} без НДС
                     </div>
                     
                     <div class="action-buttons">
@@ -2767,15 +2703,6 @@
             totalResult.style.display = 'block';
             
             // Обработчики для новых элементов
-            const vatToggle = document.getElementById('vatToggle');
-            if (vatToggle) {
-                vatToggle.addEventListener('change', function() {
-                    includeVAT = this.checked;
-                    updateTotalResult();
-                    saveToStorage();
-                });
-            }
-            
             const sendToTelegramBtn = document.getElementById('sendToTelegram');
             if (sendToTelegramBtn) {
                 sendToTelegramBtn.addEventListener('click', sendToTelegram);
@@ -2804,7 +2731,6 @@
                 clearAllBtn.addEventListener('click', function() {
                     if (confirm('Вы уверены, что хотите очистить все позиции?')) {
                         positions = [];
-                        includeVAT = false;
                         updatePositionsList();
                         updateTotalResult();
                         saveToStorage();
@@ -2870,20 +2796,9 @@
             const tenderResultDiv = document.getElementById('tender-result');
             const tenderPositionsContainer = document.getElementById('tenderPositions');
             const tenderTotalValue = document.getElementById('tenderTotalValue');
-            const tenderWithoutVat = document.getElementById('tenderWithoutVat');
-            const tenderVatAmount = document.getElementById('tenderVatAmount');
-            const tenderWithVat = document.getElementById('tenderWithVat');
-            const tenderVatDetails = document.getElementById('tenderVatDetails');
             
             if (!tenderResultDiv || !tenderPositionsContainer) return;
             
-            // Обновляем значения НДС
-            const vatAmount = totalCost * VAT_RATE;
-            const totalWithVAT = totalCost + vatAmount;
-            
-            if (tenderWithoutVat) tenderWithoutVat.textContent = formatPrice(totalCost);
-            if (tenderVatAmount) tenderVatAmount.textContent = formatPrice(vatAmount);
-            if (tenderWithVat) tenderWithVat.textContent = formatPrice(totalWithVAT);
             
             let html = `
                 <div class="result-grid">
@@ -2923,40 +2838,13 @@
             
             tenderResultDiv.style.display = 'block';
             
-            // Инициализация тумблера НДС для тендера
-            const tenderVatToggle = document.getElementById('tenderVatToggle');
-            if (tenderVatToggle) {
-                tenderVatToggle.checked = false;
-                tenderVatToggle.addEventListener('change', function() {
-                    if (this.checked) {
-                        tenderVatDetails.classList.add('show');
-                        if (tenderTotalValue) {
-                            tenderTotalValue.textContent = formatPrice(totalWithVAT);
-                        }
-                    } else {
-                        tenderVatDetails.classList.remove('show');
-                        if (tenderTotalValue) {
-                            tenderTotalValue.textContent = formatPrice(totalCost);
-                        }
-                    }
-                });
-            }
-            
-            // Скрываем детализацию НДС по умолчанию
-            if (tenderVatDetails) {
-                tenderVatDetails.classList.remove('show');
-            }
-            
             // Сохраняем данные для отправки
             window.tenderCalculation = {
                 positions: tenderPositions,
                 totalCost,
-                vatAmount,
-                totalWithVAT,
                 region,
                 size,
                 pricePerReplacement,
-                includeVAT: false
             };
             
             tenderResultDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2987,18 +2875,9 @@
                 message += `📊 Стоимость за 4 недели: *${formatPrice(position.costPer4Weeks)}*\n\n`;
             });
             
-            message += `*ОБЩАЯ СТОИМОСТЬ ЗА 4 НЕДЕЛИ:*\n`;
+            message += `*ОБЩАЯ СТОИМОСТЬ ЗА 4 НЕДЕЛИ БЕЗ НДС:*\n`;
             message += `*${formatPrice(totalCostWithoutVAT)}*\n\n`;
             
-            if (includeVAT) {
-                const vatAmount = totalCostWithoutVAT * VAT_RATE;
-                const totalWithVAT = totalCostWithoutVAT + vatAmount;
-                
-                message += `*Расчет с НДС 22%:*\n`;
-                message += `Без НДС: ${formatPrice(totalCostWithoutVAT)}\n`;
-                message += `НДС 22%: ${formatPrice(vatAmount)}\n`;
-                message += `*Итого с НДС: ${formatPrice(totalWithVAT)}*\n\n`;
-            }
             
             message += `📄 *Для заключения договора потребуются:*\n`;
             message += `• Реквизиты компании\n`;
@@ -3071,18 +2950,9 @@
                 body += `   Стоимость за 4 недели: ${position.costPer4Weeks.toLocaleString('ru-RU')} руб.\n\n`;
             });
             
-            body += `ОБЩАЯ СТОИМОСТЬ ЗА 4 НЕДЕЛИ:\n`;
+            body += `ОБЩАЯ СТОИМОСТЬ ЗА 4 НЕДЕЛИ БЕЗ НДС:\n`;
             body += `${totalCostWithoutVAT.toLocaleString('ru-RU')} руб.\n\n`;
             
-            if (includeVAT) {
-                const vatAmount = totalCostWithoutVAT * VAT_RATE;
-                const totalWithVAT = totalCostWithoutVAT + vatAmount;
-                
-                body += `Расчет с НДС 22%:\n`;
-                body += `Без НДС: ${totalCostWithoutVAT.toLocaleString('ru-RU')} руб.\n`;
-                body += `НДС 22%: ${vatAmount.toLocaleString('ru-RU')} руб.\n`;
-                body += `Итого с НДС: ${totalWithVAT.toLocaleString('ru-RU')} руб.\n\n`;
-            }
             
             body += `Для заключения договора потребуются:\n`;
             body += `• Реквизиты компании\n`;
@@ -3115,8 +2985,6 @@
             
             try {
                 const calc = window.tenderCalculation;
-                const tenderVatToggle = document.getElementById('tenderVatToggle');
-                const includeVATInTender = tenderVatToggle ? tenderVatToggle.checked : false;
                 
                 let message = `📋 *ТЕНДЕРНЫЙ РАСЧЕТ АРЕНДЫ КОВРОВ МИРУМ*\n\n`;
                 
@@ -3124,21 +2992,13 @@
                 message += `📏 *Размер ковра:* ${calc.size.replace('*', '×')}\n`;
                 message += `💰 *Цена за замену:* ${formatPrice(calc.pricePerReplacement)}\n\n`;
                 
-                message += `*Общая стоимость:* ${formatPrice(calc.totalCost)}\n\n`;
+                message += `*Общая стоимость без НДС:* ${formatPrice(calc.totalCost)}\n\n`;
                 
                 message += `📅 *Детализация по месяцам:*\n`;
                 calc.positions.forEach(position => {
                     message += `• ${position.month}: ${position.quantity} ковров × ${position.changes} замен = ${formatPrice(position.cost)}\n`;
                 });
                 
-                if (includeVATInTender) {
-                    message += `\n*Расчет с НДС 22%:*\n`;
-                    message += `Без НДС: ${formatPrice(calc.totalCost)}\n`;
-                    message += `НДС 22%: ${formatPrice(calc.vatAmount)}\n`;
-                    message += `*Итого с НДС: ${formatPrice(calc.totalWithVAT)}*\n\n`;
-                } else {
-                    message += `\n`;
-                }
                 
                 message += `📄 *Для заключения договора потребуются:*\n`;
                 message += `• Реквизиты компании\n`;
@@ -3199,8 +3059,6 @@
             
             try {
                 const calc = window.tenderCalculation;
-                const tenderVatToggle = document.getElementById('tenderVatToggle');
-                const includeVATInTender = tenderVatToggle ? tenderVatToggle.checked : false;
                 
                 let subject = 'Тендерный расчет аренды ковров МИРУМ';
                 subject += ` - ${new Date().toLocaleDateString('ru-RU')}`;
@@ -3211,21 +3069,13 @@
                 body += `Размер ковра: ${calc.size.replace('*', '×')}\n`;
                 body += `Цена за замену: ${calc.pricePerReplacement.toLocaleString('ru-RU')} руб.\n\n`;
                 
-                body += `Общая стоимость: ${calc.totalCost.toLocaleString('ru-RU')} руб.\n\n`;
+                body += `Общая стоимость без НДС: ${calc.totalCost.toLocaleString('ru-RU')} руб.\n\n`;
                 
                 body += `Детализация по месяцам:\n`;
                 calc.positions.forEach(position => {
                     body += `• ${position.month}: ${position.quantity} ковров × ${position.changes} замен = ${position.cost.toLocaleString('ru-RU')} руб.\n`;
                 });
                 
-                if (includeVATInTender) {
-                    body += `\nРасчет с НДС 22%:\n`;
-                    body += `Без НДС: ${calc.totalCost.toLocaleString('ru-RU')} руб.\n`;
-                    body += `НДС 22%: ${calc.vatAmount.toLocaleString('ru-RU')} руб.\n`;
-                    body += `Итого с НДС: ${calc.totalWithVAT.toLocaleString('ru-RU')} руб.\n\n`;
-                } else {
-                    body += `\n`;
-                }
                 
                 body += `Для заключения договора потребуются:\n`;
                 body += `• Реквизиты компании\n`;
@@ -3305,7 +3155,6 @@
             try {
                 const data = {
                     positions: positions,
-                    includeVAT: includeVAT,
                     version: CACHE_VERSION,
                     timestamp: new Date().toISOString()
                 };
@@ -3324,7 +3173,6 @@
                     // Проверяем версию
                     if (data.version === CACHE_VERSION) {
                         positions = data.positions || [];
-                        includeVAT = data.includeVAT || false;
                         
                         if (positions.length > 0) {
                             updatePositionsList();
@@ -3414,7 +3262,6 @@
             },
             clearAll: () => {
                 positions = [];
-                includeVAT = false;
                 updatePositionsList();
                 updateTotalResult();
                 saveToStorage();

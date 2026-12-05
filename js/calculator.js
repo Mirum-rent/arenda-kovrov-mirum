@@ -5,8 +5,6 @@
 
 // ============ ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ============
 let positions = [];
-let includeVAT = false; // По умолчанию НДС ВЫКЛЮЧЕН
-const VAT_RATE = 0.22; // 22% НДС
 let shouldAutoAdd = true; // Флаг для автоматического добавления
 
 // ============ ОСНОВНАЯ ФУНКЦИЯ ИНИЦИАЛИЗАЦИИ ============
@@ -242,7 +240,6 @@ function updateTotalResult() {
     }
     
     let totalCostWithoutVAT = 0;
-    let totalCostWithVAT = 0;
     let allSameRegion = true;
     const firstRegion = positions[0].region;
     
@@ -253,7 +250,6 @@ function updateTotalResult() {
         }
     });
     
-    totalCostWithVAT = totalCostWithoutVAT * (1 + VAT_RATE);
     
     let regionDisplay = allSameRegion ? firstRegion : 'Разные регионы';
     
@@ -271,38 +267,10 @@ function updateTotalResult() {
                 <div><strong>Количество позиций:</strong></div>
                 <div>${positions.length}</div>
                 
-                <div><strong>Общая стоимость за 4 недели:</strong></div>
+                <div><strong>Общая стоимость за 4 недели без НДС:</strong></div>
                 <div style="font-size: 1.5rem; font-weight: 700;">
                     ${formatPrice(totalCostWithoutVAT)}
                 </div>
-            </div>
-            
-            <div style="background: rgba(255, 255, 255, 0.2); padding: 15px; border-radius: 8px; margin-top: 15px;">
-                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
-                    <div>
-                        <span style="font-weight: bold;">${includeVAT ? 'Расчет с НДС 22%' : 'Можем работать с НДС 22%'}</span>
-                        <div style="font-size: 0.85rem; opacity: 0.9; margin-top: 5px;">
-                            ${includeVAT ? 
-                                'Включен расчет с НДС. Можем работать как с НДС, так и без НДС.' :
-                                'Хотите сделать расчет с НДС? Включите переключатель.'
-                            }
-                        </div>
-                    </div>
-                    <label class="switch">
-                        <input type="checkbox" id="vatToggle" ${includeVAT ? 'checked' : ''}>
-                        <span class="slider"></span>
-                    </label>
-                </div>
-                
-                ${includeVAT ? 
-                    `<div style="background: rgba(255, 255, 255, 0.1); padding: 10px; border-radius: 5px; margin-top: 10px;">
-                        <div style="font-size: 0.9rem;">
-                            <strong>Стоимость без НДС:</strong> ${formatPrice(totalCostWithoutVAT)}<br>
-                            <strong>НДС 22%:</strong> ${formatPrice(totalCostWithVAT - totalCostWithoutVAT)}<br>
-                            <strong>Итого с НДС:</strong> ${formatPrice(totalCostWithVAT)}
-                        </div>
-                    </div>` : ''
-                }
             </div>
             
             <p style="margin: 10px 0 0 0; font-size: 0.9rem; opacity: 0.9;">
@@ -324,16 +292,6 @@ function updateTotalResult() {
     `;
     
     totalResult.style.display = 'block';
-    
-    // Обновляем обработчики
-    const vatToggle = document.getElementById('vatToggle');
-    if (vatToggle) {
-        vatToggle.addEventListener('change', function() {
-            includeVAT = this.checked;
-            updatePositionsList();
-            updateTotalResult();
-        });
-    }
     
     // Обработчики для кнопок
     const sendToTelegramBtn = document.getElementById('sendToTelegram');
@@ -482,13 +440,11 @@ function sendToTelegram() {
 // ============ СОЗДАНИЕ СООБЩЕНИЯ ДЛЯ TELEGRAM ============
 function createTelegramMessage() {
     let totalCostWithoutVAT = 0;
-    let totalCostWithVAT = 0;
     
     positions.forEach(position => {
         totalCostWithoutVAT += position.costPer4Weeks;
     });
     
-    totalCostWithVAT = totalCostWithoutVAT * (1 + VAT_RATE);
     
     let message = `РАСЧЕТ АРЕНДЫ КОВРОВ\n\n`;
     
@@ -503,17 +459,7 @@ function createTelegramMessage() {
         message += `   📊 Стоимость за 4 недели: ${formatPrice(costWithoutVAT)}\n\n`;
     });
     
-    // ТОЛЬКО ЕСЛИ НДС ВКЛЮЧЕН - показываем информацию о НДС
-    if (includeVAT) {
-        message += `РАСЧЕТ С НДС 22%:\n`;
-        message += `Общая стоимость без НДС: ${formatPrice(totalCostWithoutVAT)}\n`;
-        message += `НДС 22%: ${formatPrice(totalCostWithVAT - totalCostWithoutVAT)}\n`;
-        message += `Общая стоимость с НДС: ${formatPrice(totalCostWithVAT)}\n\n`;
-    } else {
-        // ЕСЛИ НДС ВЫКЛЮЧЕН - показываем ТОЛЬКО стоимость без НДС
-        message += `Общая стоимость: ${formatPrice(totalCostWithoutVAT)}\n\n`;
-        // НЕ УПОМИНАЕМ НДС ВООБЩЕ!
-    }
+    message += `Общая стоимость без НДС: ${formatPrice(totalCostWithoutVAT)}\n\n`;
     
     message += `ДЛЯ ЗАКЛЮЧЕНИЯ ДОГОВОРА ПРИШЛИТЕ:\n`;
     message += `• Реквизиты компании\n`;
@@ -543,13 +489,11 @@ function sendToEmail() {
     
     try {
         let totalCostWithoutVAT = 0;
-        let totalCostWithVAT = 0;
         
         positions.forEach(position => {
             totalCostWithoutVAT += position.costPer4Weeks;
         });
         
-        totalCostWithVAT = totalCostWithoutVAT * (1 + VAT_RATE);
         
         let subject = 'Расчет аренды ковров МИРУМ';
         subject += ` - ${new Date().toLocaleDateString('ru-RU')}`;
@@ -567,17 +511,7 @@ function sendToEmail() {
             body += `   📊 Стоимость за 4 недели: ${costWithoutVAT.toLocaleString('ru-RU')} руб.\n\n`;
         });
         
-        // ТОЛЬКО ЕСЛИ НДС ВКЛЮЧЕН - показываем информацию о НДС
-        if (includeVAT) {
-            body += `РАСЧЕТ С НДС 22%:\n`;
-            body += `Общая стоимость без НДС: ${totalCostWithoutVAT.toLocaleString('ru-RU')} руб.\n`;
-            body += `НДС 22%: ${(totalCostWithVAT - totalCostWithoutVAT).toLocaleString('ru-RU')} руб.\n`;
-            body += `Общая стоимость с НДС: ${totalCostWithVAT.toLocaleString('ru-RU')} руб.\n\n`;
-        } else {
-            // ЕСЛИ НДС ВЫКЛЮЧЕН - показываем ТОЛЬКО стоимость без НДС
-            body += `Общая стоимость: ${totalCostWithoutVAT.toLocaleString('ru-RU')} руб.\n\n`;
-            // НЕ УПОМИНАЕМ НДС ВООБЩЕ!
-        }
+        body += `Общая стоимость без НДС: ${totalCostWithoutVAT.toLocaleString('ru-RU')} руб.\n\n`;
         
         body += `ДЛЯ ЗАКЛЮЧЕНИЯ ДОГОВОРА ПРИШЛИТЕ:\n`;
         body += `• Реквизиты компании\n`;
@@ -763,7 +697,6 @@ function initInterface() {
     
     // Очищаем позиции
     positions = [];
-    includeVAT = false;
     shouldAutoAdd = true;
     updatePositionsList();
     
@@ -1218,7 +1151,7 @@ function sendTenderToTelegram() {
         message += `📍 Регион: ${calc.region}\n`;
         message += `📏 Размер ковра: ${calc.size.replace('*', '×')}\n`;
         message += `💰 Цена за замену: ${formatPrice(calc.pricePerReplacement)}\n`;
-        message += `💰 Общая стоимость: ${formatPrice(calc.totalCost)}\n\n`;
+        message += `💰 Общая стоимость без НДС: ${formatPrice(calc.totalCost)}\n\n`;
         
         message += `📅 Детализация по месяцам:\n`;
         calc.positions.forEach(position => {
