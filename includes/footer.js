@@ -8,8 +8,7 @@
     console.log('🔄 Загружаем футер v10.3...');
     
     const footerHTML = `
-    </main>
-    <!-- ============ КОНЕЦ ОСНОВНОГО КОНТЕНТА ============ -->
+
 
     <!-- ============ НАЧАЛО ФУТЕРА ============ -->
     <footer class="footer">
@@ -423,8 +422,7 @@
     <!-- ============ КОНЕЦ СКРЫТОГО SEO-КОНТЕНТА ============ -->
 
     <!-- ============ ПОДКЛЮЧЕНИЕ СКРИПТОВ ============ -->
-    <script src="/js/prices.js?v=9.0"></script>
-    <script src="/js/calculator.js?v=9.1"></script>
+    
     <script src="/js/forms.js?v=8.1"></script>
     <script src="/js/mobile.js?v=3.1"></script>
     

@@ -33,6 +33,7 @@
             e.stopPropagation();
             
             this.classList.toggle('active');
+            this.setAttribute('aria-expanded', String(this.classList.contains('active')));
             mobileNav.classList.toggle('active');
             
             if (mobileNav.classList.contains('active')) {
@@ -44,9 +45,10 @@
             }
         });
         
-        mobileNav.querySelectorAll('a').forEach(link => {
+        mobileNav.querySelectorAll('a:not(.mobile-dropdown-toggle)').forEach(link => {
             link.addEventListener('click', function() {
                 menuToggle.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
                 mobileNav.classList.remove('active');
                 document.body.style.overflow = '';
             });
@@ -57,6 +59,7 @@
                 !mobileNav.contains(e.target) && 
                 !menuToggle.contains(e.target)) {
                 menuToggle.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
                 mobileNav.classList.remove('active');
                 document.body.style.overflow = '';
             }
@@ -111,6 +114,7 @@
                 
                 if (menuToggle && mobileNav && mobileNav.classList.contains('active')) {
                     menuToggle.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
                     mobileNav.classList.remove('active');
                     document.body.style.overflow = '';
                 }

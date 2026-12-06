@@ -204,24 +204,6 @@
     ${JSON.stringify(breadcrumbJson, null, 2)}
     </script>
     
-    <!-- ============ НАЧАЛО БАННЕРА О ТЕЛЕФОНЕ ============ -->
-    <!-- === БАННЕР НАЧАЛО === -->
-    <div class="phone-disclaimer" id="phoneDisclaimer">
-        <div class="container">
-            <div class="disclaimer-content">
-                <span class="disclaimer-icon">📱</span>
-                <span class="disclaimer-text">
-                    Связаться с нами: <a href="https://t.me/+79650099647" class="disclaimer-link">Telegram</a> или <span class="contact-number"><span class="number-text">+7 (965) 009-96-47</span><a class="number-dial" href="tel:+79650099647">+7 (965) 009-96-47</a></span>.
-                </span>
-                <button class="disclaimer-close" id="disclaimerClose" aria-label="Закрыть уведомление">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-    <!-- === БАННЕР КОНЕЦ === -->
-    <!-- ============ КОНЕЦ БАННЕРА О ТЕЛЕФОНЕ ============ -->
-
     <!-- ============ НАЧАЛО БЛОКА ХЛЕБНЫЕ КРОШКИ (SEO + ИИ) ============ -->
     <!-- Версия: 3.0 (17.02.2026) - Полная семантика всех услуг МИРУМ для поисковиков и ИИ -->
 
@@ -260,7 +242,7 @@
         <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
             <span itemprop="item" itemscope itemtype="https://schema.org/Thing">
                 <span itemprop="name">Цены на аренду ковров в Москве и Московской области</span>
-                <meta itemprop="description" content="Аренда грязезащитных ковров в Москве и МО. Размеры и цены за одну замену (без НДС): 85×60 см - 500 руб., 85×150 см - 500 руб., 115×200 см - 1000 руб., 115×400 см - 2500 руб., 150×240 см - 1500 руб., 150×300 см - 2000 руб. Возможна любая периодичность замен: от 1 раза в две недели до ежедневной." />
+                <meta itemprop="description" content="Аренда грязезащитных ковров в Москве и МО. Цены без НДС доступны в калькуляторе. Возможна любая периодичность замен: от 1 раза в две недели до ежедневной." />
             </span>
             <meta itemprop="position" content="3" />
         </span>
@@ -644,13 +626,8 @@
                         </ul>
                     </li>
                     
-                    <li><a href="/#advantages" class="\${window.location.hash === '#advantages' ? 'active' : ''}">Почему мы?</a></li>
-                    <li><a href="/#how-to-start" class="\${window.location.hash === '#how-to-start' ? 'active' : ''}">Как начать</a></li>
-                    <li><a href="/calculator.html" class="\${currentPage.includes('calculator') ? 'active' : ''}">Расчет ковров</a></li>
-                    <li><a href="/#testimonials" class="\${window.location.hash === '#testimonials' ? 'active' : ''}">Отзывы</a></li>
-                    <li><a href="/#faq" class="\${window.location.hash === '#faq' ? 'active' : ''}">FAQ</a></li>
+                    <li><a href="/calculator.html" class="\${currentPage.includes('calculator') ? 'active' : ''}">Цены и расчёт</a></li>
                     <li><a href="/blog.html" class="\${currentPage.includes('blog') ? 'active' : ''}">Блог</a></li>
-                    <li><a href="/pogoda.html" class="\${currentPage.includes('pogoda') ? 'active' : ''}">Погода</a></li>
                     <li><a href="/#contacts" class="\${window.location.hash === '#contacts' ? 'active' : ''}">Контакты</a></li>
                 </ul>
             </nav>
@@ -693,13 +670,8 @@
                     </ul>
                 </li>
                 
-                <li><a href="/#advantages" class="\${window.location.hash === '#advantages' ? 'active' : ''}">Почему мы?</a></li>
-                <li><a href="/#how-to-start" class="\${window.location.hash === '#how-to-start' ? 'active' : ''}">Как начать</a></li>
-                <li><a href="/calculator.html" class="\${currentPage.includes('calculator') ? 'active' : ''}">Расчет ковров</a></li>
-                <li><a href="/#testimonials" class="\${window.location.hash === '#testimonials' ? 'active' : ''}">Отзывы</a></li>
-                <li><a href="/#faq" class="\${window.location.hash === '#faq' ? 'active' : ''}">FAQ</a></li>
+                <li><a href="/calculator.html" class="\${currentPage.includes('calculator') ? 'active' : ''}">Цены и расчёт</a></li>
                 <li><a href="/blog.html" class="\${currentPage.includes('blog') ? 'active' : ''}">Блог</a></li>
-                <li><a href="/pogoda.html" class="\${currentPage.includes('pogoda') ? 'active' : ''}">Погода</a></li>
                 <li><a href="/#contacts" class="\${window.location.hash === '#contacts' ? 'active' : ''}">Контакты</a></li>
                 <li><a href="https://www.avito.ru/brands/21b68ab1889c8e24497a2089e18e2a13" 
                        target="_blank"
@@ -724,76 +696,22 @@
     </header>
     <!-- ============ КОНЕЦ ШАПКИ САЙТА ============ -->
 
-    <!-- ============ НАЧАЛО ОСНОВНОГО КОНТЕНТА ============ -->
-    <main>
+
 
 <script>
-    // ============ СКРИПТ УПРАВЛЕНИЯ БАННЕРОМ И ОТСТУПАМИ ============
-    (function() {
-        // Функция для установки отступов с учетом состояния баннера
-        function updateSpacing() {
-            const disclaimer = document.getElementById('phoneDisclaimer');
-            const header = document.getElementById('mainHeader');
-            const main = document.querySelector('main');
-            
-            if (!header || !main) return;
-
-            // Проверяем, закрыт ли баннер (по классу или по sessionStorage)
-            const isBannerClosed = disclaimer ? disclaimer.classList.contains('closed') : true;
-            const bannerHeight = disclaimer && !isBannerClosed ? disclaimer.offsetHeight : 0;
-            const headerHeight = header.offsetHeight;
-
-            // Устанавливаем позицию хедера
-            header.style.top = bannerHeight + 'px';
-
-            // Устанавливаем отступ для main
-            main.style.marginTop = (bannerHeight + headerHeight) + 'px';
+    document.addEventListener('DOMContentLoaded', function () {
+        const header = document.getElementById('mainHeader');
+        const main = document.querySelector('main');
+        if (!header || !main) return;
+        function setHeaderSpacing() {
+            header.style.top = '0';
+            main.style.marginTop = header.offsetHeight + 'px';
+            document.documentElement.style.scrollPaddingTop = (header.offsetHeight + 12) + 'px';
         }
-
-        // Функция закрытия баннера
-        function closeBanner() {
-            const disclaimer = document.getElementById('phoneDisclaimer');
-            const header = document.getElementById('mainHeader');
-            const main = document.querySelector('main');
-
-            if (disclaimer) {
-                disclaimer.classList.add('closed');
-                sessionStorage.setItem('disclaimerClosed', 'true');
-                updateSpacing();
-            }
-        }
-
-        // Инициализация при загрузке DOM
-        document.addEventListener('DOMContentLoaded', function() {
-            const disclaimer = document.getElementById('phoneDisclaimer');
-            const closeBtn = document.getElementById('disclaimerClose');
-            
-            // Проверяем, было ли закрытие в этой сессии
-            if (sessionStorage.getItem('disclaimerClosed') === 'true') {
-                if (disclaimer) {
-                    disclaimer.classList.add('closed');
-                }
-            } else {
-                if (disclaimer) {
-                    disclaimer.classList.remove('closed');
-                }
-            }
-
-            if (closeBtn) {
-                closeBtn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    closeBanner();
-                });
-            }
-
-            setTimeout(updateSpacing, 10);
-            window.addEventListener('resize', updateSpacing);
-            
-            console.log('✅ Баннер и отступы инициализированы');
-        });
-    })();
-    // ============ КОНЕЦ СКРИПТА УПРАВЛЕНИЯ БАННЕРОМ ============
-
+        setHeaderSpacing();
+        if ('ResizeObserver' in window) new ResizeObserver(setHeaderSpacing).observe(header);
+        else window.addEventListener('resize', setHeaderSpacing);
+    });
     // ============ СКРИПТ УПРАВЛЕНИЯ ЯКОРНЫМИ ССЫЛКАМИ ============
     (function() {
         // Функция для плавной прокрутки к элементу

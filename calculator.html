@@ -80,121 +80,53 @@
         "operatingSystem": "Any"
     }
     </script>
+<link rel="stylesheet" href="/css/quote.css">
 </head>
 <body>
     <script src="/includes/header.js"></script>
 
     <main>
-        <section class="hero" style="background: linear-gradient(135deg, #1a3a5f 0%, #2c5aa0 100%); color: white; padding: 80px 0 40px; text-align: center;">
+<section class="calculator-section quote-page">
             <div class="container">
-                <h1 style="color: white; font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 20px;">
-                    <i class="fas fa-calculator"></i> Калькулятор стоимости аренды ковров
-                </h1>
-                
-                <p style="font-size: clamp(1rem, 2vw, 1.1rem); max-width: 800px; margin: 0 auto 30px; line-height: 1.6; color: #ffffff;">
-                    Рассчитайте стоимость аренды грязезащитных ковров для вашего города. 
-                    Выберите регион, размер ковра и периодичность замены. Позиции добавляются автоматически!
-                </p>
-                
-                <div style="background: rgba(255, 255, 255, 0.2); padding: 20px; border-radius: 10px; max-width: 600px; margin: 0 auto;">
-                    <p style="margin: 0; font-size: 0.95rem; color: #ffffff;">
-                        <i class="fas fa-info-circle" style="color: #1abc9c;"></i> 
-                        Все цены указаны без НДС.
-                    </p>
-                </div>
-                
-                <div class="hero-buttons">
-                    <a href="https://t.me/+79650099647" class="btn" style="background: white; color: #2c5aa0; border: 2px solid #2c5aa0; border-radius: 50px; padding: 12px 25px;" data-consent-required>
-                        <i class="fab fa-telegram"></i> Telegram
-                    </a>
-                    <span class="contact-number"><span class="number-text">+7 (965) 009-96-47</span><a class="number-dial" href="tel:+79650099647">+7 (965) 009-96-47</a></span>
-                </div>
-            </div>
-        </section>
-
-        <section class="calculator-section">
-            <div class="container">
-                <p>Например, в Москве один ковёр 85 × 150 см с заменой дважды в неделю стоит 4 400 ₽ за четыре недели без НДС. Для двух ковров с тем же графиком — 8 800 ₽. <a href="/arenda-kovrov.html">Условия аренды и замены</a>.</p>
-                <p>Для Москвы и Санкт-Петербурга расчёт основан на действующих тарифах. Для остальных городов цены ориентировочные. Запросите актуальную стоимость для вашего адреса. Расчёт не является публичной офертой.</p>
+                <h1>Калькулятор аренды ковров</h1>
+                <p>Стоимость за четыре недели с доставкой, заменой и чисткой. Все цены без НДС.</p>
                 <div class="tabs">
-                    <button class="tab-btn active" onclick="showTab('standard')">Стандартный</button>
-                    <button class="tab-btn" onclick="showTab('tender')">Тендерный</button>
+                    <button class="tab-btn active" onclick="showTab('standard')">Для объекта</button>
+                    <button class="tab-btn" onclick="showTab('tender')">Тендерный расчёт</button>
                 </div>
-                
                 <div id="standard-calc" class="calculator-container">
-                    <div class="calculator-form">
-                        <h2 style="text-align: center; margin-bottom: 30px; color: var(--primary-color);">
-                            <i class="fas fa-calculator"></i> Рассчитать стоимость
-                        </h2>
-                        
-                        <p style="text-align: center; color: #666; margin-bottom: 25px;">
-                            Заполните поля ниже - позиции будут добавляться автоматически
-                        </p>
-                        
-                        <div class="form-group">
-                            <label for="region">
-                                <i class="fas fa-map-marker-alt"></i> Регион
-                            </label>
-                            <select id="region" aria-label="Выберите регион">
-                                <option value="">Выберите регион</option>
-                            </select>
-                            <p style="font-size: 0.9rem; color: var(--text-light); margin-top: 5px;">
-                                Выберите город или область, где нужны ковры
-                            </p>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="size">
-                                <i class="fas fa-ruler-combined"></i> Размер ковра
-                            </label>
-                            <select id="size" disabled aria-label="Выберите размер ковра">
-                                <option value="">Сначала выберите регион</option>
-                            </select>
-                            <p style="font-size: 0.9rem; color: var(--text-light); margin-top: 5px;">
-                                Доступные размеры зависят от выбранного региона
-                            </p>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="frequency">
-                                <i class="fas fa-sync-alt"></i> Периодичность замены
-                            </label>
-                            <select id="frequency" disabled aria-label="Выберите периодичность замены">
-                                <option value="">Сначала выберите размер</option>
-                            </select>
-                            <p style="font-size: 0.9rem; color: var(--text-light); margin-top: 5px;">
-                                Как часто нужно менять ковры
-                            </p>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="quantity">
-                                <i class="fas fa-layer-group"></i> Количество ковров
-                            </label>
-                            <input type="number" id="quantity" value="1" min="1" max="100" 
-                                   aria-label="Введите количество ковров">
-                            <p style="font-size: 0.9rem; color: var(--text-light); margin-top: 5px;">
-                                Укажите необходимое количество одинаковых ковров
-                            </p>
-                        </div>
+                    <div class="quote-layout">
+                        <section class="quote-inputs">
+                            <h2>Ковры и график замены</h2>
+                            <div id="quoteRows"></div>
+                            <button type="button" id="addRow" class="quote-add">+ Добавить ковёр</button>
+                        </section>
+                        <aside class="quote-summary">
+                            <h2>Ваш расчёт</h2>
+                            <p>За четыре недели, без НДС</p>
+                            <output id="quoteTotal" aria-live="polite">Выберите параметры ковра</output>
+                            <p id="quoteNote"></p>
+                            <details class="quote-help"><summary>Нужна помощь с выбором?</summary>
+                                <p>Напишите город, размеры входа и график работы объекта. Поможем выбрать ковры и частоту замены.</p>
+                                <a href="https://t.me/+79650099647?text=Здравствуйте%21%20Помогите%20подобрать%20ковры%20для%20объекта." target="_blank" rel="noopener">Спросить в Telegram</a>
+                            </details>
+                            <a id="quoteTelegram" class="quote-action" hidden target="_blank" rel="noopener">Обсудить расчёт в Telegram</a>
+                            <button id="copyQuote" class="quote-add" hidden>Скопировать расчёт</button>
+                            <span id="copyStatus" role="status"></span>
+                        </aside>
                     </div>
-                    
-                    <div class="positions-list" id="positionsList">
-                        <h3 style="margin-bottom: 20px; color: var(--primary-color);">
-                            <i class="fas fa-list"></i> Добавленные позиции
-                        </h3>
-                        <div id="positionsContainer">
-                            <div style="text-align: center; color: #666; padding: 20px; background: #f8f9fa; border-radius: 8px;">
-                                <i class="fas fa-info-circle" style="font-size: 24px; margin-bottom: 10px; display: block; color: #3498db;"></i>
-                                <p>Позиции не добавлены</p>
-                                <p style="font-size: 0.9rem; margin-top: 10px;">Заполните форму выше, и позиция добавится автоматически</p>
+                    <template id="quoteRow">
+                        <fieldset class="quote-row"><legend></legend>
+                            <div class="quote-fields">
+                                <label>Город<select name="city"></select></label>
+                                <label>Размер, см<select name="size" disabled></select></label>
+                                <label>Замена<select name="frequency" disabled></select></label>
+                                <label>Количество, шт.<input name="quantity" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
                             </div>
-                        </div>
-                    </div>
-                    
-                    <div id="totalResult" style="display: none;"></div>
+                            <div class="quote-line"><span class="row-price"></span><button type="button" class="remove-row">Удалить</button></div>
+                        </fieldset>
+                    </template>
                 </div>
-                
                 <div id="tender-calc" class="calculator-container" style="display: none;">
                     <div class="calculator-form">
                         <h2 style="text-align: center; margin-bottom: 30px; color: var(--primary-color);">
@@ -232,7 +164,7 @@
                         <div id="tenderPositions"></div>
                         
                         <div id="tenderTotal" style="background: rgba(255, 255, 255, 0.2); padding: 15px; border-radius: 8px; margin-top: 20px; font-size: 18px; font-weight: bold;">
-                            Общая стоимость без НДС: <span id="tenderTotalValue">0</span> ₽
+                            Общая стоимость без НДС: <span id="tenderTotalValue">0</span>
                         </div>
                         
                         <div class="results-actions" style="margin-top: 20px;">
@@ -292,9 +224,9 @@
                     <div class="faq-item-main">
                         <div class="faq-question-main">
                             <i class="fas fa-question-circle"></i>
-                            Как работает автоматическое добавление позиций?
+                            Как добавить несколько размеров?
                         </div>
-                        <p>Просто заполните все поля: регион, размер ковра, периодичность замены и количество. Позиция автоматически добавится в расчет.</p>
+                        <p>Нажмите «Добавить ковёр». В каждой строке можно выбрать свой город, размер, количество и график замены.</p>
                     </div>
                     
                     <div class="faq-item-main">
@@ -402,6 +334,7 @@
     </main>
 
     <!-- ВАЖНО: СКРИПТЫ ПОДКЛЮЧАЮТСЯ В ПРАВИЛЬНОМ ПОРЯДКЕ -->
+    <script src="/js/rental-prices.js"></script>
     <script src="/js/prices.js"></script>
     <script src="/js/main.js"></script>
     <script src="/js/calculator.js"></script>
@@ -452,34 +385,6 @@
                 }
             };
             
-            // Инициализация месяцев для тендера
-            const months = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
-            const container = document.getElementById('monthInputs');
-            if (container) {
-                container.innerHTML = '';
-                months.forEach(month => {
-                    const div = document.createElement('div');
-                    div.className = 'month-box';
-                    div.innerHTML = `
-                        <label>${month}</label>
-                        <input type="number" min="0" placeholder="Кол-во" id="${month}-qty">
-                        <input type="number" min="0" placeholder="Замены" id="${month}-changes">
-                    `;
-                    container.appendChild(div);
-                });
-            }
-            
-            // Принудительная инициализация калькулятора после загрузки всех скриптов
-            setTimeout(() => {
-                if (typeof window.Calculator !== 'undefined' && window.Calculator.init) {
-                    window.Calculator.init();
-                } else {
-                    console.log('⚠️ Calculator не найден, пробуем initCalculator()');
-                    if (typeof initCalculator === 'function') {
-                        initCalculator();
-                    }
-                }
-            }, 100);
         });
     </script>
 

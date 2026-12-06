@@ -1,7 +1,8 @@
 // service-worker.js для PWA приложения МИРУМ
-const CACHE_NAME = 'mirum-calculator-pwa-v7-2026-12-05';
+const CACHE_NAME = 'mirum-calculator-pwa-v8-2026-12-06';
 const urlsToCache = [
   '/pwa/mirum-pwa.html',
+  '/js/rental-prices.js',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
   '/img/favicon-192.png',
   '/img/favicon-512.png',
@@ -18,9 +19,9 @@ self.addEventListener('install', event => {
     caches.open(CACHE_NAME)
       .then(cache => {
         console.log('📦 Кэшируем файлы для офлайн-работы PWA');
-        return cache.addAll(urlsToCache).catch(error => {
-          console.log('⚠️ Некоторые файлы не закэшированы:', error);
-        });
+        return cache.addAll(urlsToCache.slice(0, 2)).then(() =>
+          Promise.allSettled(urlsToCache.slice(2).map(url => cache.add(url)))
+        );
       })
       .then(() => {
         console.log('✅ Service Worker для PWA установлен');
@@ -31,6 +32,22 @@ self.addEventListener('install', event => {
 
 // Обработка запросов
 self.addEventListener('fetch', event => {
+  if (event.request.url === self.location.origin + '/js/rental-prices.js') {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(event.request, {cache: 'no-cache'});
+        if (!response.ok) throw new Error('Price list unavailable');
+        await cache.put(event.request, response.clone());
+        return response;
+      } catch (error) {
+        const cached = await cache.match(event.request);
+        if (cached) return cached;
+        throw error;
+      }
+    })());
+    return;
+  }
   // Пропускаем запросы к внешним сервисам
   if (event.request.url.includes('t.me') || 
       event.request.url.includes('mailto:') ||

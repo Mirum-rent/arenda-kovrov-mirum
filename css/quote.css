@@ -1,0 +1,33 @@
+.quote-page {padding: 2rem 0 3rem}
+.quote-page h1 {font-size: clamp(1.8rem,4vw,3rem); line-height:1.12; margin:0 0 .65rem}
+.quote-page .tabs {justify-content:flex-start; margin:1rem 0}
+.quote-layout {display:grid; grid-template-columns:minmax(0,1.8fr) minmax(250px,1fr); gap:1.4rem; align-items:start}
+.quote-layout h2 {font-size:1.3rem; margin:0 0 .7rem}
+.quote-inputs,.quote-summary {background:white; color:#16334a; padding:clamp(16px,3vw,30px); border:1px solid #d4dfe5; border-radius:14px}
+.quote-summary {background:#173d54; color:white; position:sticky; top:6rem}
+.quote-summary h2,.quote-summary p {color:inherit}
+.quote-summary output {display:block; margin:.5rem 0; font-size:1.6rem; font-weight:700}
+.quote-row {min-width:0; border:0; padding:.6rem 0; margin:.5rem 0; border-top:1px solid #cbd9df}
+.quote-row legend {font-weight:700; padding-right:.5rem}
+.quote-fields {display:grid; grid-template-columns:1fr 1fr; gap:.6rem 1rem}
+.quote-fields label {display:grid; gap:.2rem; font-size:.92rem}
+.quote-fields select,.quote-fields input {min-width:0; width:100%; font:inherit; font-size:16px; padding:.55rem; border:1px solid #97abb4; border-radius:6px; background:white; color:#123347}
+.quote-line {display:flex; justify-content:space-between; align-items:center; gap:.75rem; margin-top:.65rem; font-size:.9rem}
+.quote-add,.remove-row,.quote-action {padding:.6rem .85rem; min-height:44px; border:1px solid #b3c9cc; border-radius:6px; background:white; color:#12404a; cursor:pointer; font:inherit}
+.quote-action {display:inline-block; background:#ddf6ee; font-weight:700; text-decoration:none; margin:.5rem 0}
+.quote-layout [hidden] {display:none}
+.quote-page .calculator-info ul {display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:.75rem; list-style:none; padding:0}
+.quote-page .calculator-info li {padding:.85rem; background:#f2f6f8; border-radius:8px}
+@media(max-width:700px) {.quote-layout{grid-template-columns:1fr}.quote-summary{position:static}.quote-page{padding:1rem 0 2rem}.quote-page .container{padding-inline:14px}.quote-page .tabs{margin:.7rem 0}.quote-page .calculator-container{padding:0}}
+@media print {.quote-add,.remove-row,.quote-action,.tabs{display:none!important}.quote-summary{position:static;color:black;background:white}}
+.reading,.blog-index {padding:2rem 1.25rem 4rem;margin:auto}
+.reading {max-width:48rem; font-size:1.08rem;line-height:1.65}
+.reading h1,.blog-index h1 {font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;margin:1rem 0}
+.reading h2 {font-size:1.4rem;margin:1.6rem 0 .5rem}.reading p {margin-bottom:1rem}
+.blog-index input {display:block;width:min(100%,32rem);padding:.7rem;font-size:1rem}
+
+html:has(.quote-page) {scroll-behavior:auto}
+.quote-fields {grid-template-columns: repeat(2,minmax(0,1fr))}
+.quote-fields label {min-width:0}
+
+.quote-help {margin:.65rem 0}.quote-help summary {cursor:pointer}.quote-help a {color:white;text-decoration:underline}.quote-help p {margin:.5rem 0}
