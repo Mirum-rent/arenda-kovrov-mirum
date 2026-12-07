@@ -1572,3 +1572,67 @@ section {
         max-width: 300px;
     }
 }
+
+
+/* Электронная почта в шапке, контактах и подвале. */
+.contact-email-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 44px;
+    padding: .5rem .85rem;
+    border: 2px solid #2c5aa0;
+    border-radius: 8px;
+    background: #fff;
+    color: #23497f;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+}
+
+.contact-email-button:hover {
+    background: #eef4fa;
+    color: #193b6a;
+}
+
+.header-contacts .header-btn.contact-email-button {
+    min-width: 0 !important;
+    padding-inline: .5rem !important;
+    border-color: #2c5aa0;
+}
+
+.contact-email-address {
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+}
+
+.home-contact-address {
+    margin: .75rem 0 0;
+}
+
+.home-contact-address .contact-email-address {
+    color: #fff;
+}
+
+.mobile-header-email {
+    display: none;
+}
+
+.contact-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+}
+
+.contact-form [data-draft-status]:empty {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .mobile-header-email {
+        display: inline-flex;
+        margin-left: auto;
+        padding-inline: .5rem;
+    }
+}

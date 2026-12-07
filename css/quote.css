@@ -16,8 +16,63 @@
 .quote-add,.remove-row,.quote-action {padding:.6rem .85rem; min-height:44px; border:1px solid #b3c9cc; border-radius:6px; background:white; color:#12404a; cursor:pointer; font:inherit}
 .quote-action {display:inline-block; background:#ddf6ee; font-weight:700; text-decoration:none; margin:.5rem 0}
 .quote-layout [hidden] {display:none}
-.quote-page .calculator-info ul {display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:.75rem; list-style:none; padding:0}
-.quote-page .calculator-info li {padding:.85rem; background:#f2f6f8; border-radius:8px}
+.quote-page .calculator-info ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .75rem;
+}
+
+.quote-page .calculator-info li {
+    padding: .85rem 1rem .85rem 2.45rem;
+    color: #233947;
+    background: #f2f6f8;
+    border-radius: 8px;
+}
+
+.quote-page .calculator-info li::before {
+    top: .85rem;
+    left: 1rem;
+}
+
+.quote-page + .section .faq-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: clamp(.85rem, 2vw, 1.5rem);
+    margin-top: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.quote-page + .section .faq-item-main {
+    padding: 1.15rem 1.25rem;
+}
+
+.quote-page + .section .faq-question-main {
+    align-items: flex-start;
+    line-height: 1.4;
+}
+
+.quote-page + .section .faq-question-main i {
+    flex: 0 0 auto;
+    margin-top: .2em;
+}
+
+.quote-page + .section .faq-item-main p {
+    margin: 0;
+}
+
+@media (max-width: 880px) {
+    .quote-page .calculator-info ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .quote-page .calculator-info ul {
+        grid-template-columns: 1fr;
+    }
+
+    .quote-page + .section .faq-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
 @media(max-width:700px) {.quote-layout{grid-template-columns:1fr}.quote-summary{position:static}.quote-page{padding:1rem 0 2rem}.quote-page .container{padding-inline:14px}.quote-page .tabs{margin:.7rem 0}.quote-page .calculator-container{padding:0}}
 @media print {.quote-add,.remove-row,.quote-action,.tabs{display:none!important}.quote-summary{position:static;color:black;background:white}}
 .reading,.blog-index {padding:2rem 1.25rem 4rem;margin:auto}

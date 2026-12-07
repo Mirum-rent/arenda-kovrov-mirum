@@ -651,27 +651,28 @@
             <div class="contact-form">
                 <h2>Не нашли ответ на свой вопрос?</h2>
                 
-                <form id="faqForm">
+                <form id="faqForm" data-contact-draft method="post">
                     <div class="form-group">
-                        <label for="name">Ваше имя *</label>
-                        <input type="text" id="name" name="name" required placeholder="Иван Иванов">
+                        <label for="name">Как к вам обращаться *</label>
+                        <input type="text" id="name" name="name" autocomplete="name" required placeholder="Иван Иванов">
                     </div>
                     
-                    <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <p id="faqContactHelp">Укажите телефон или электронную почту.</p>
+                    <div class="form-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 20px;">
                         <div class="form-group">
-                            <label for="phone">Телефон *</label>
-                            <input type="tel" id="phone" name="phone" required placeholder="+7 (999) 123-45-67">
+                            <label for="phone">Телефон</label>
+                            <input type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="faqContactHelp" placeholder="+7 (999) 123-45-67">
                         </div>
                         
                         <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" placeholder="example@mail.ru">
+                            <label for="email">Электронная почта</label>
+                            <input type="email" id="email" name="email" autocomplete="email" aria-describedby="faqContactHelp" placeholder="example@mail.ru">
                         </div>
                     </div>
                     
                     <div class="form-group">
-                        <label for="category">Категория вопроса *</label>
-                        <select id="faqCategory" name="category" required>
+                        <label for="faqCategory">Категория вопроса</label>
+                        <select id="faqCategory" name="category">
                             <option value="">Выберите категорию</option>
                             <option value="kovry">Аренда ковров</option>
                             <option value="vitrini">Мойка витрин</option>
@@ -681,8 +682,8 @@
                     </div>
                     
                     <div class="form-group">
-                        <label for="question">Ваш вопрос *</label>
-                        <textarea id="question" name="question" required placeholder="Опишите подробно ваш вопрос..."></textarea>
+                        <label for="question">Ваш вопрос</label>
+                        <textarea id="question" name="message" placeholder="Опишите подробно ваш вопрос..."></textarea>
                     </div>
                     
                     <div class="consent-checkbox">
@@ -690,9 +691,15 @@
                         <label for="consent">Я соглашаюсь с <a href="/privacy-policy.html" target="_blank">политикой обработки персональных данных</a> *</label>
                     </div>
                     
-                    <button type="submit" class="btn-submit">
-                        <i class="fas fa-paper-plane"></i> Отправить вопрос
-                    </button>
+                    <div class="contact-form-actions">
+                        <button type="submit" class="btn-submit" value="email">
+                            <i class="fas fa-envelope" aria-hidden="true"></i> Открыть почту
+                        </button>
+                        <button type="submit" class="btn-submit" value="telegram">
+                            <i class="fab fa-telegram" aria-hidden="true"></i> Открыть Telegram
+                        </button>
+                    </div>
+                    <p data-draft-status role="status"></p>
                 </form>
             </div>
         </div>
@@ -802,74 +809,7 @@
                 if (e.key === 'Enter') performSearch();
             });
             
-            // 4. ФОРМАТИРОВАНИЕ ТЕЛЕФОНА
-            const phoneInput = document.getElementById('phone');
-            if (phoneInput) {
-                phoneInput.addEventListener('input', function(e) {
-                    let value = e.target.value.replace(/\D/g, '');
-                    
-                    if (value.startsWith('7') || value.startsWith('8')) {
-                        value = '+7' + value.substring(1);
-                    } else if (!value.startsWith('+7') && value.length > 0) {
-                        value = '+7' + value;
-                    }
-                    
-                    if (value.length > 2) {
-                        value = value.replace(/(\+7)(\d{3})(\d{3})(\d{2})(\d{2})/, '$1 ($2) $3-$4-$5');
-                    }
-                    
-                    e.target.value = value;
-                });
-            }
-            
-            // 5. ОТПРАВКА ФОРМЫ
-            const faqForm = document.getElementById('faqForm');
-            if (faqForm) {
-                faqForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    
-                    const consent = document.getElementById('consent');
-                    if (!consent.checked) {
-                        alert('Пожалуйста, дайте согласие на обработку персональных данных');
-                        return;
-                    }
-                    
-                    const name = document.getElementById('name').value.trim();
-                    const phone = document.getElementById('phone').value.trim();
-                    const email = document.getElementById('email').value.trim();
-                    const category = document.getElementById('faqCategory').value;
-                    const question = document.getElementById('question').value.trim();
-                    
-                    if (!name || !phone || !question) {
-                        alert('Пожалуйста, заполните обязательные поля');
-                        return;
-                    }
-                    
-                    const categoryNames = {
-                        'kovry': 'Аренда ковров',
-                        'vitrini': 'Мойка витрин',
-                        'poly': 'Восстановление полов',
-                        'other': 'Другое'
-                    };
-                    
-                    const message = `❓ НОВЫЙ ВОПРОС ИЗ FAQ\n\n` +
-                                   `👤 Имя: ${name}\n` +
-                                   `📞 Телефон: ${phone}\n` +
-                                   `📧 Email: ${email || 'не указан'}\n` +
-                                   `🏷 Категория: ${categoryNames[category] || 'Не указано'}\n\n` +
-                                   `❔ Вопрос:\n${question}\n\n` +
-                                   `🌐 Страница: FAQ\n` +
-                                   `🕒 Время: ${new Date().toLocaleString('ru-RU')}`;
-                    
-                    const telegramUrl = `https://t.me/+79650099647?text=${encodeURIComponent(message)}`;
-                    window.open(telegramUrl, '_blank');
-                    
-                    alert('Спасибо за ваш вопрос! Мы откроем Telegram с готовым сообщением. Нажмите "Отправить".');
-                    faqForm.reset();
-                });
-            }
-            
-            // 6. БЫСТРЫЙ ПЕРЕХОД ПО ССЫЛКАМ
+            // 4. БЫСТРЫЙ ПЕРЕХОД ПО ССЫЛКАМ
             document.querySelectorAll('.faq-quick-nav a').forEach(link => {
                 link.addEventListener('click', function(e) {
                     e.preventDefault();

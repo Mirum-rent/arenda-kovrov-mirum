@@ -63,6 +63,7 @@
                     <ul class="footer-links">
                         <li><i class="fab fa-telegram"></i> <a href="https://t.me/+79650099647">Telegram (предпочтительно)</a></li>
                         <li><i class="fas fa-phone"></i> <span class="contact-number"><span class="number-text">+7 (965) 009-96-47</span><a class="number-dial" href="tel:+79650099647">+7 (965) 009-96-47</a></span></li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:matservice@yandex.ru?subject=%D0%9E%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0" class="contact-email-address">matservice@yandex.ru</a></li>
                         <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Сущёвская, 27с2</li>
                         <li><i class="fas fa-clock"></i> Пн-Пт: 9:00-20:00, Сб: 10:00-18:00</li>
                     </ul>
@@ -82,6 +83,7 @@
                             <i class="fab fa-telegram"></i> Telegram
                         </a>
                         <span class="contact-number"><span class="number-text">+7 (965) 009-96-47</span><a class="number-dial" href="tel:+79650099647">+7 (965) 009-96-47</a></span>
+                        <a href="mailto:matservice@yandex.ru?subject=%D0%9E%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0" class="contact-email-button"><i class="fas fa-envelope" aria-hidden="true"></i> Написать на почту</a>
                     </div>
                 </div>
                 
@@ -423,7 +425,7 @@
 
     <!-- ============ ПОДКЛЮЧЕНИЕ СКРИПТОВ ============ -->
     
-    <script src="/js/forms.js?v=8.1"></script>
+    <script src="/js/forms.js?v=9"></script>
     <script src="/js/mobile.js?v=3.1"></script>
     
     <script>
