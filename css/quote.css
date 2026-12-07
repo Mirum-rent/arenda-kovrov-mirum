@@ -31,3 +31,27 @@ html:has(.quote-page) {scroll-behavior:auto}
 .quote-fields label {min-width:0}
 
 .quote-help {margin:.65rem 0}.quote-help summary {cursor:pointer}.quote-help a {color:white;text-decoration:underline}.quote-help p {margin:.5rem 0}
+
+.reading .editorial-meta {
+    color: #435767;
+    font-size: .95rem;
+}
+
+.editorial-cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.editorial-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem 1rem;
+}
+
+.editorial-hero {margin:1rem 0 1.5rem}
+.editorial-hero figcaption {margin-top:.45rem}

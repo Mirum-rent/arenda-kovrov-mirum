@@ -694,7 +694,7 @@
         "inLanguage": "ru"
     }
     </script>
-<link rel="stylesheet" href="/css/quote.css"></head>
+<link rel="stylesheet" href="/css/quote.css"><link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Блог МИРУМ"></head>
 <body>
 
     <!-- ============ HEADER (ОБЩИЙ) ============ -->
@@ -721,9 +721,18 @@
         </script>
 
         <!-- ГЕРОЙ-СЕКЦИЯ -->
-        <main class="container blog-index"><h1>Практика обслуживания объектов</h1><p>Как рассчитать аренду ковров и подготовить объект к работам.</p>
+        <main class="container blog-index"><h1>Практика обслуживания объектов</h1><p>Выбор и аренда ковров, материалы, чистка и обслуживание объектов.</p>
 <label for="blogSearch">Найти статью</label><input id="blogSearch" type="search" placeholder="Например, график замены">
-<div class="blog-categories"><button class="blog-category-btn active" data-category="all">Все статьи (3)</button><button class="blog-category-btn" data-category="kovry">Аренда ковров</button><button class="blog-category-btn" data-category="vitrini">Мойка витрин</button><button class="blog-category-btn" data-category="poly">Полы</button></div><div class="blog-grid"><article class="blog-card" data-category="kovry"><div class="blog-card-content"><small>Аренда ковров</small><h2 class="blog-card-title"><a href="/articles/kovry-dlya-dvuh-vhodov.html">Ковры для двух входов: как рассчитать аренду</a></h2><p>Что измерить на объекте и как сравнить предложения за одинаковый период.</p><a class="blog-card-readmore" href="/articles/kovry-dlya-dvuh-vhodov.html">Читать статью</a></div></article><article class="blog-card" data-category="vitrini"><div class="blog-card-content"><small>Мойка витрин</small><h2 class="blog-card-title"><a href="/articles/podgotovka-k-moyke-vitrin.html">Как подготовить заявку на мойку витрин</a></h2><p>Какие размеры, фотографии и условия доступа нужны для расчёта.</p><a class="blog-card-readmore" href="/articles/podgotovka-k-moyke-vitrin.html">Читать статью</a></div></article><article class="blog-card" data-category="poly"><div class="blog-card-content"><small>Восстановление полов</small><h2 class="blog-card-title"><a href="/articles/osmotr-pola.html">Что проверить перед восстановлением пола</a></h2><p>Как описать покрытие и дефекты, чтобы получить сопоставимые предложения.</p><a class="blog-card-readmore" href="/articles/osmotr-pola.html">Читать статью</a></div></article></div><p role="status" id="blogStatus"></p></main><!-- ============ FOOTER (ОБЩИЙ) ============ -->
+<div class="blog-categories"><button type="button" class="blog-category-btn active" data-category="all" aria-pressed="true">Все статьи</button><button type="button" class="blog-category-btn" data-category="kovry" aria-pressed="false">Аренда ковров</button><button type="button" class="blog-category-btn" data-category="vitrini" aria-pressed="false">Мойка витрин</button><button type="button" class="blog-category-btn" data-category="poly" aria-pressed="false">Полы</button>
+<!-- editorial-categories:start -->
+
+<!-- editorial-categories:end -->
+</div>
+<div class="blog-grid">
+<!-- editorial-cards:start -->
+
+<!-- editorial-cards:end -->
+<article class="blog-card" data-category="kovry"><div class="blog-card-content"><small>Аренда ковров</small><h2 class="blog-card-title"><a href="/articles/kovry-dlya-dvuh-vhodov.html">Ковры для двух входов: как рассчитать аренду</a></h2><p>Что измерить на объекте и как сравнить предложения за одинаковый период.</p><a class="blog-card-readmore" href="/articles/kovry-dlya-dvuh-vhodov.html">Читать статью</a></div></article><article class="blog-card" data-category="vitrini"><div class="blog-card-content"><small>Мойка витрин</small><h2 class="blog-card-title"><a href="/articles/podgotovka-k-moyke-vitrin.html">Как подготовить заявку на мойку витрин</a></h2><p>Какие размеры, фотографии и условия доступа нужны для расчёта.</p><a class="blog-card-readmore" href="/articles/podgotovka-k-moyke-vitrin.html">Читать статью</a></div></article><article class="blog-card" data-category="poly"><div class="blog-card-content"><small>Восстановление полов</small><h2 class="blog-card-title"><a href="/articles/osmotr-pola.html">Что проверить перед восстановлением пола</a></h2><p>Как описать покрытие и дефекты, чтобы получить сопоставимые предложения.</p><a class="blog-card-readmore" href="/articles/osmotr-pola.html">Читать статью</a></div></article></div><p role="status" id="blogStatus"></p></main><!-- ============ FOOTER (ОБЩИЙ) ============ -->
     <script src="/includes/footer.js"></script>
 
     <!-- ============ СКРИПТЫ ============ -->
@@ -733,7 +742,7 @@ function filterArticles() {
     const query = document.getElementById('blogSearch').value.toLowerCase().trim();
     let count = 0;
     for (const card of document.querySelectorAll('.blog-card')) {
-        const visible = (category === 'all' || card.dataset.category === category) && card.textContent.toLowerCase().includes(query);
+        const visible = (category === 'all' || card.dataset.category === category) && ((card.dataset.search || '') + ' ' + card.textContent).toLowerCase().includes(query);
         card.style.display = visible ? 'flex' : 'none';
         if (visible) count++;
     }
@@ -741,7 +750,10 @@ function filterArticles() {
 }
 for (const button of document.querySelectorAll('.blog-category-btn')) button.onclick = () => {
     category = button.dataset.category;
-    for (const other of document.querySelectorAll('.blog-category-btn')) other.classList.toggle('active', other === button);
+    for (const other of document.querySelectorAll('.blog-category-btn')) {
+        other.classList.toggle('active', other === button);
+        other.setAttribute('aria-pressed', String(other === button));
+    }
     filterArticles();
 };
 document.getElementById('blogSearch').oninput = filterArticles;

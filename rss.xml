@@ -1,273 +1,38 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" 
-     xmlns:atom="http://www.w3.org/2005/Atom"
-     xmlns:dc="http://purl.org/dc/elements/1.1/"
-     xmlns:content="http://purl.org/rss/1.0/modules/content/"
-     xmlns:media="http://search.yahoo.com/mrss/">
-  
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0">
   <channel>
-    <title>МИРУМ - Блог о профессиональной чистке и восстановлении</title>
-    <link>https://arenda-kovrov-mirum.ru/</link>
-    <description>Экспертные статьи и исследования в области аренды грязезащитных ковров, мойки витрин, восстановления полов и аутстаффинга персонала. Компания с 2009 года.</description>
+    <title>Блог МИРУМ</title>
+    <link>https://arenda-kovrov-mirum.ru/blog.html</link>
+    <description>Практические материалы об аренде ковров, материалах, чистке и обслуживании объектов.</description>
     <language>ru</language>
-    <copyright>© 2009-2026 ООО "МИРУМ". Все права защищены.</copyright>
-    <pubDate>Wed, 18 Feb 2026 10:00:00 +0300</pubDate>
-    <lastBuildDate>Wed, 18 Feb 2026 18:30:00 +0300</lastBuildDate>
-    <generator>МИРУМ Контент-Система v5.0</generator>
-    <ttl>1440</ttl>
-    <atom:link href="https://arenda-kovrov-mirum.ru/rss.xml" rel="self" type="application/rss+xml"/>
-    
-    <image>
-      <url>https://raw.githubusercontent.com/Mirum-rent/arenda-kovrov-mirum/main/img/logo.png</url>
-      <title>МИРУМ - профессиональные услуги чистоты с 2009 года</title>
-      <link>https://arenda-kovrov-mirum.ru/</link>
-      <width>120</width>
-      <height>120</height>
-    </image>
-    
-    <!-- СТАТЬЯ 1: Обновление сайта 2026 -->
+    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0300</lastBuildDate>
+    <atom:link href="https://arenda-kovrov-mirum.ru/rss.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Полное обновление сайта МИРУМ: новые страницы и калькулятор</title>
-      <link>https://arenda-kovrov-mirum.ru/</link>
-      <guid isPermaLink="false">mirum-update-20260218</guid>
-      <pubDate>Wed, 18 Feb 2026 10:00:00 +0300</pubDate>
-      <author>dev@arenda-kovrov-mirum.ru (Разработчик МИРУМ)</author>
-      <category>Разработка</category>
-      <category>SEO</category>
-      <category>Новости</category>
-      <dc:creator>Команда разработки</dc:creator>
-      <content:encoded><![CDATA[
-        <h1>Полное обновление сайта МИРУМ</h1>
-        <p><strong>Дата:</strong> 18 февраля 2026 года</p>
-        <p>Мы завершили масштабное обновление сайта! Теперь все страницы используют единый дизайн, общий хедер и футер, что делает навигацию удобной и интуитивно понятной.</p>
-        
-        <h2>Что нового?</h2>
-        <ul>
-          <li>✅ Полностью обновленный калькулятор с поддержкой 50+ регионов</li>
-          <li>✅ Расширенный FAQ с 50+ вопросами по всем услугам</li>
-          <li>✅ Новая фотогалерея с 100+ реальными работами</li>
-          <li>✅ Блог с 40+ экспертными статьями</li>
-          <li>✅ Улучшенная мобильная версия</li>
-          <li>✅ Единый стиль на всех страницах</li>
-        </ul>
-        
-        <p>Приглашаем оценить обновленный сайт! Все замечания и пожелания можно отправлять в Telegram.</p>
-        
-        <p><a href="https://arenda-kovrov-mirum.ru/">Посмотреть обновленный сайт →</a></p>
-      ]]></content:encoded>
-      <description>Масштабное обновление сайта МИРУМ: новый калькулятор, FAQ, галерея, блог и единый дизайн.</description>
-    </item>
-    
-    <!-- СТАТЬЯ 2: Новый калькулятор -->
-    <item>
-      <title>Запуск нового калькулятора с поддержкой 50+ регионов</title>
-      <link>https://arenda-kovrov-mirum.ru/calculator.html</link>
-      <guid isPermaLink="false">mirum-calculator-20260218</guid>
-      <pubDate>Wed, 18 Feb 2026 11:00:00 +0300</pubDate>
-      <author>dev@arenda-kovrov-mirum.ru (Разработчик МИРУМ)</author>
-      <category>Калькулятор</category>
-      <category>Новости</category>
-      <dc:creator>Команда разработки</dc:creator>
-      <content:encoded><![CDATA[
-        <h1>Запуск нового калькулятора</h1>
-        <p>Мы рады представить полностью обновленный калькулятор стоимости аренды ковров!</p>
-        
-        <h2>Возможности нового калькулятора:</h2>
-        <ul>
-          <li>📊 Поддержка более 50 регионов России</li>
-          <li>📏 Более 20 размеров ковров</li>
-          <li>🔄 8 вариантов периодичности замены</li>
-          <li>🧮 Тендерный расчет по месяцам</li>
-          <li>💼 Цены без НДС</li>
-          <li>📱 Адаптация под мобильные устройства</li>
-        </ul>
-        
-        <p>Теперь вы можете быстро и точно рассчитать стоимость аренды для вашего бизнеса с учетом региональных особенностей.</p>
-        
-        <p><a href="https://arenda-kovrov-mirum.ru/calculator.html">Попробовать новый калькулятор →</a></p>
-      ]]></content:encoded>
-      <description>Новый калькулятор аренды ковров с поддержкой 50+ регионов, тендерным расчетом и ценами без НДС.</description>
-    </item>
-    
-    <!-- СТАТЬЯ 3: Обновленный FAQ -->
-    <item>
-      <title>Обновленный FAQ: 50+ ответов на частые вопросы</title>
-      <link>https://arenda-kovrov-mirum.ru/FAQ.html</link>
-      <guid isPermaLink="false">mirum-faq-20260218</guid>
-      <pubDate>Wed, 18 Feb 2026 12:00:00 +0300</pubDate>
-      <author>support@arenda-kovrov-mirum.ru (Служба поддержки)</author>
-      <category>FAQ</category>
-      <category>Поддержка</category>
-      <dc:creator>Команда поддержки</dc:creator>
-      <content:encoded><![CDATA[
-        <h1>Обновленный FAQ: 50+ ответов на частые вопросы</h1>
-        <p>Мы собрали и систематизировали все частые вопросы по нашим услугам. Теперь найти ответ стало еще проще!</p>
-        
-        <h2>Что нового в FAQ?</h2>
-        <ul>
-          <li>📚 4 категории вопросов: аренда ковров, мойка витрин, восстановление полов, аутстаффинг</li>
-          <li>🔍 Удобный поиск по всем вопросам</li>
-          <li>📌 Быстрая навигация внутри каждой категории</li>
-          <li>📝 Форма для отправки вопроса, если ответ не найден</li>
-        </ul>
-        
-        <p>Мы постарались ответить максимально подробно, с примерами и расчетами.</p>
-        
-        <p><a href="https://arenda-kovrov-mirum.ru/FAQ.html">Перейти в раздел FAQ →</a></p>
-      ]]></content:encoded>
-      <description>Обновленный раздел FAQ: 50+ ответов на частые вопросы по всем услугам компании.</description>
-    </item>
-    
-    <!-- СТАТЬЯ 4: Новая фотогалерея -->
-    <item>
-      <title>Новая фотогалерея: 100+ реальных работ</title>
-      <link>https://arenda-kovrov-mirum.ru/gallery.html</link>
-      <guid isPermaLink="false">mirum-gallery-20260218</guid>
-      <pubDate>Wed, 18 Feb 2026 13:00:00 +0300</pubDate>
-      <author>photo@arenda-kovrov-mirum.ru (Фотограф МИРУМ)</author>
-      <category>Галерея</category>
-      <category>Фото</category>
-      <dc:creator>Команда фотографов</dc:creator>
-      <content:encoded><![CDATA[
-        <h1>Новая фотогалерея: 100+ реальных работ</h1>
-        <p>Мы собрали все фотографии с наших объектов в одном месте. Теперь вы можете увидеть реальные примеры наших работ по всей России.</p>
-        
-        <h2>Что в галерее?</h2>
-        <ul>
-          <li>🟢 Аренда ковров: 45+ фото</li>
-          <li>🔵 Мойка витрин: 30+ фото</li>
-          <li>🟠 Восстановление полов: 35+ фото (до/после)</li>
-        </ul>
-        
-        <p>Все фотографии сгруппированы по категориям, есть удобный просмотр в модальном окне с навигацией. Многие фото имеют отметки "ДО" и "ПОСЛЕ".</p>
-        
-        <p><a href="https://arenda-kovrov-mirum.ru/gallery.html">Смотреть фотогалерею →</a></p>
-      ]]></content:encoded>
-      <description>Новая фотогалерея с 100+ реальными работами по аренде ковров, мойке витрин и восстановлению полов.</description>
-      <media:content url="https://raw.githubusercontent.com/Mirum-rent/arenda-kovrov-mirum/main/img/arenda_kovrov/arenda_kovrov_1.webp" medium="image">
-        <media:title>Аренда ковров в стоматологии</media:title>
-      </media:content>
-    </item>
-    
-    <!-- СТАТЬЯ 5: Аутстаффинг -->
-    <item>
-      <title>Аутстаффинг персонала: полное руководство 2026</title>
-      <link>https://arenda-kovrov-mirum.ru/outstaffing.html</link>
-      <guid isPermaLink="false">mirum-outstaffing-20260218</guid>
-      <pubDate>Wed, 18 Feb 2026 14:00:00 +0300</pubDate>
-      <author>expert@arenda-kovrov-mirum.ru (Эксперт МИРУМ)</author>
-      <category>Аутстаффинг</category>
-      <category>ЧАЗ</category>
-      <category>Налоги</category>
-      <dc:creator>Максим Петров</dc:creator>
-      <content:encoded><![CDATA[
-        <h1>Аутстаффинг персонала: полное руководство 2026</h1>
-        <p><strong>Эксперт:</strong> Максим Петров, финансовый директор МИРУМ, MBA</p>
-        <p>Полное руководство по аутстаффингу и ЧАЗ (Частичная Аренда Заемных Сотрудников). Как легально снизить налоговую нагрузку на 30-40%.</p>
-        
-        <h2>В новой статье:</h2>
-        <ul>
-          <li>📊 Реальные кейсы с расчетами экономии</li>
-          <li>⚖️ Юридические аспекты и риски</li>
-          <li>🌍 Оформление иностранных граждан</li>
-          <li>📝 Образцы документов</li>
-        </ul>
-        
-        <p>Материал основан на реальном опыте работы с 500+ компаниями.</p>
-        
-        <p><a href="https://arenda-kovrov-mirum.ru/outstaffing.html">Читать полное руководство по аутстаффингу →</a></p>
-      ]]></content:encoded>
-      <description>Полное руководство по аутстаффингу персонала и ЧАЗ от финансовых экспертов МИРУМ.</description>
-    </item>
-    
-    <!-- СТАТЬЯ 6: Восстановление полов -->
-    <item>
-      <title>Восстановление полов: экономия до 70%</title>
-      <link>https://arenda-kovrov-mirum.ru/vosstanovlenie-polov.html</link>
-      <guid isPermaLink="false">mirum-poly-20260218</guid>
-      <pubDate>Wed, 18 Feb 2026 15:00:00 +0300</pubDate>
-      <author>expert@arenda-kovrov-mirum.ru (Эксперт МИРУМ)</author>
-      <category>Восстановление полов</category>
-      <category>Линолеум</category>
-      <category>Паркет</category>
-      <dc:creator>Технологи МИРУМ</dc:creator>
-      <content:encoded><![CDATA[
-        <h1>Восстановление полов: экономия до 70%</h1>
-        <p>Подробный гид по восстановлению всех типов напольных покрытий. Почему в 90% случаев восстановление выгоднее полной замены.</p>
-        
-        <h2>В статье:</h2>
-        <ul>
-          <li>🔬 Причины появления желтых пятен на линолеуме</li>
-          <li>💎 Технологии восстановления мрамора и гранита</li>
-          <li>🪵 Циклевка паркета: когда и как делать</li>
-          <li>💰 Реальные расчеты экономии</li>
-        </ul>
-        
-        <p>Все рекомендации основаны на 16-летнем опыте работы.</p>
-        
-        <p><a href="https://arenda-kovrov-mirum.ru/vosstanovlenie-polov.html">Читать руководство →</a></p>
-      ]]></content:encoded>
-      <description>Полное руководство по восстановлению полов от специалистов МИРУМ с фотографиями до/после.</description>
-    </item>
-    
-    <!-- СТАТЬЯ 7: Мойка витрин -->
-    <item>
-      <title>Мойка витрин: 15 фактов, которые нужно знать</title>
-      <link>https://arenda-kovrov-mirum.ru/window-cleaning.html</link>
-      <guid isPermaLink="false">mirum-window-20260218</guid>
-      <pubDate>Wed, 18 Feb 2026 16:00:00 +0300</pubDate>
-      <author>expert@arenda-kovrov-mirum.ru (Эксперт МИРУМ)</author>
-      <category>Мойка витрин</category>
-      <category>Фасады</category>
-      <dc:creator>Анна Смирнова</dc:creator>
-      <content:encoded><![CDATA[
-        <h1>Мойка витрин: 15 фактов, которые нужно знать</h1>
-        <p>Экспертная статья от руководителя отдела клининговых услуг Анны Смирновой.</p>
-        
-        <h2>В статье:</h2>
-        <ul>
-          <li>🏙️ Как часто нужно мыть витрины в разных местах</li>
-          <li>🧗 Высотные работы и промышленный альпинизм</li>
-          <li>🧪 Какие средства использовать</li>
-          <li>🌧️ Особенности зимней мойки</li>
-          <li>💰 Абонентское обслуживание vs разовые заказы</li>
-        </ul>
-        
-        <p>Полезно для владельцев магазинов, ресторанов и бизнес-центров.</p>
-        
-        <p><a href="https://arenda-kovrov-mirum.ru/window-cleaning.html">Читать статью →</a></p>
-      ]]></content:encoded>
-      <description>Экспертная статья о мойке витрин: частота, технологии, цены, советы от профессионалов.</description>
-    </item>
-    
-    <!-- СТАТЬЯ 8: Блог о коврах -->
-    <item>
-      <title>15 фактов о грязезащитных коврах, которых вы не знали</title>
-      <link>https://arenda-kovrov-mirum.ru/blog.html</link>
-      <guid isPermaLink="false">mirum-mats-20260218</guid>
-      <pubDate>Wed, 18 Feb 2026 17:00:00 +0300</pubDate>
-      <author>expert@arenda-kovrov-mirum.ru (Эксперт МИРУМ)</author>
+      <title>Ковры для двух входов: как рассчитать аренду</title>
+      <link>https://arenda-kovrov-mirum.ru/articles/kovry-dlya-dvuh-vhodov.html</link>
+      <guid>https://arenda-kovrov-mirum.ru/articles/kovry-dlya-dvuh-vhodov.html</guid>
+      <description>Что измерить на объекте и как сравнить предложения за одинаковый период.</description>
       <category>Аренда ковров</category>
-      <dc:creator>Дмитрий Рыбак</dc:creator>
-      <content:encoded><![CDATA[
-        <h1>15 фактов о грязезащитных коврах</h1>
-        <p><strong>Эксперт:</strong> Дмитрий Рыбак, генеральный директор МИРУМ</p>
-        
-        <h2>Самые интересные факты:</h2>
-        <ul>
-          <li>📜 Первые прототипы появились в Древнем Египте</li>
-          <li>💰 Экономия на уборке до 60%</li>
-          <li>❄️ Зимой ковры впитывают в 3 раза больше влаги</li>
-          <li>🧫 Антибактериальные ковры снижают количество микробов на 70%</li>
-          <li>🏆 Рекордный ковер площадью 1200 м² в аэропорту Дубая</li>
-        </ul>
-        
-        <p>Полный список из 15 фактов с пояснениями читайте в нашем блоге.</p>
-        
-        <p><a href="https://arenda-kovrov-mirum.ru/blog.html">Читать все факты →</a></p>
-      ]]></content:encoded>
-      <description>15 интересных фактов о грязезащитных коврах от основателя компании МИРУМ.</description>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0300</pubDate>
+      <dc:creator>ООО «МИРУМ»</dc:creator>
     </item>
-    
+    <item>
+      <title>Как подготовить заявку на мойку витрин</title>
+      <link>https://arenda-kovrov-mirum.ru/articles/podgotovka-k-moyke-vitrin.html</link>
+      <guid>https://arenda-kovrov-mirum.ru/articles/podgotovka-k-moyke-vitrin.html</guid>
+      <description>Какие размеры, фотографии и условия доступа нужны для расчёта.</description>
+      <category>Мойка витрин</category>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0300</pubDate>
+      <dc:creator>ООО «МИРУМ»</dc:creator>
+    </item>
+    <item>
+      <title>Что проверить перед восстановлением пола</title>
+      <link>https://arenda-kovrov-mirum.ru/articles/osmotr-pola.html</link>
+      <guid>https://arenda-kovrov-mirum.ru/articles/osmotr-pola.html</guid>
+      <description>Как описать покрытие и дефекты, чтобы получить сопоставимые предложения.</description>
+      <category>Восстановление полов</category>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0300</pubDate>
+      <dc:creator>ООО «МИРУМ»</dc:creator>
+    </item>
   </channel>
 </rss>
