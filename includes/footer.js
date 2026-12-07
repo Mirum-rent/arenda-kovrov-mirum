@@ -79,6 +79,7 @@
                 <div class="footer-section" style="text-align: center;">
                     <h3>Быстрая связь</h3>
                     <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 15px;">
+                        <a href="https://max.ru/id3019008619_bot" class="contact-max-button" target="_blank" rel="noopener">Написать в MAX</a>
                         <a href="https://t.me/+79650099647" class="btn" style="background: white; color: #2c5aa0; border: 2px solid #2c5aa0; border-radius: 50px; padding: 10px 20px; font-size: 0.9rem; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
                             <i class="fab fa-telegram"></i> Telegram
                         </a>

@@ -1574,8 +1574,10 @@ section {
 }
 
 
-/* Электронная почта в шапке, контактах и подвале. */
-.contact-email-button {
+/* Кнопки связи в шапке, контактах и подвале. */
+.contact-email-button,
+.contact-max-button,
+.contact-item .contact-max-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1591,7 +1593,9 @@ section {
     text-decoration: none;
 }
 
-.contact-email-button:hover {
+.contact-email-button:hover,
+.contact-max-button:hover,
+.contact-item .contact-max-button:hover {
     background: #eef4fa;
     color: #193b6a;
 }

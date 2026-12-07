@@ -6,6 +6,7 @@ function initCalculator() {
     rows.dataset.ready = 'true';
     const cities = PriceUtils.getRegions();
     const total = document.getElementById('quoteTotal');
+    const maxContact = document.getElementById('quoteMax');
     const telegram = document.getElementById('quoteTelegram');
     const copy = document.getElementById('copyQuote');
     const note = document.getElementById('quoteNote');
@@ -50,6 +51,7 @@ function initCalculator() {
         total.textContent = complete ? formatPrice(positions.reduce((sum,p)=>sum+p.costPer4Weeks,0)) :
             (positions.length ? 'Заполните все строки или удалите лишние' : 'Выберите параметры ковра');
         telegram.hidden = copy.hidden = !complete;
+        if (maxContact) maxContact.hidden = !complete;
         if (complete) {
             telegram.href = 'https://t.me/+79650099647?text=' + encodeURIComponent(createTelegramMessage());
             if (observer && !observed) { observer.unobserve(total); observer.observe(total); }
