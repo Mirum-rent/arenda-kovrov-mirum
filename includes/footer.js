@@ -24,20 +24,6 @@
                         <p>ИНН: 3019008619</p>
                         <p>ОГРН: 1133019002599</p>
                     </div>
-                    
-                    <!-- Контакты для быстрой связи -->
-                    <div style="margin-top: 20px; padding: 12px; background: rgba(22, 160, 133, 0.1); border-radius: 8px;">
-                        <p><strong style="color: var(--accent-color);">✉️ Предпочтительные каналы:</strong></p>
-                        <p style="margin: 8px 0;">
-                            <i class="fab fa-telegram" style="color: #0088cc; width: 24px;"></i> 
-                            <a href="https://t.me/+79650099647" style="color: #0088cc; font-weight: 600; text-decoration: none;">Telegram</a>
-                        </p>
-                        <p style="margin: 8px 0;"><span class="contact-number"><span class="number-text">+7 (965) 009-96-47</span><a class="number-dial" href="tel:+79650099647">+7 (965) 009-96-47</a></span>
-                        </p>
-                        <p style="margin: 5px 0 0; font-size: 0.85rem; color: var(--text-light);">
-                            <i class="fas fa-clock"></i> Ответ в течение 15 минут
-                        </p>
-                    </div>
                 </div>
                 
                 <!-- Карта сайта -->
@@ -49,6 +35,7 @@
                         <li><a href="/window-cleaning.html">Мойка витрин</a></li>
                         <li><a href="/vosstanovlenie-polov.html">Восстановление полов</a></li>
                         <li><a href="/calculator.html">Калькулятор</a></li>
+                        <li><a href="/calculator.html?chat=open">Помощник по аренде ковров</a></li>
                         <li><a href="/FAQ.html">FAQ</a></li>
                         <li><a href="/blog.html">Блог</a></li>
                         <li><a href="/#testimonials">Отзывы</a></li>
@@ -61,33 +48,23 @@
                 <div class="footer-section">
                     <h3>Контакты</h3>
                     <ul class="footer-links">
-                        <li><i class="fab fa-telegram"></i> <a href="https://t.me/+79650099647">Telegram (предпочтительно)</a></li>
-                        <li><i class="fas fa-phone"></i> <span class="contact-number"><span class="number-text">+7 (965) 009-96-47</span><a class="number-dial" href="tel:+79650099647">+7 (965) 009-96-47</a></span></li>
+                        <li><i class="fas fa-phone" aria-hidden="true"></i> <a href="tel:+79650099647" class="contact-phone-link">+7 (965) 009-96-47</a></li>
                         <li><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:matservice@yandex.ru?subject=%D0%9E%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0" class="contact-email-address">matservice@yandex.ru</a></li>
                         <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Сущёвская, 27с2</li>
                         <li><i class="fas fa-clock"></i> Пн-Пт: 9:00-20:00, Сб: 10:00-18:00</li>
+                        <li><i class="fab fa-vk" aria-hidden="true"></i> <a href="https://vk.ru/club244061010">МИРУМ во ВКонтакте</a></li>
                     </ul>
-                    
-                    <div style="margin-top: 20px; padding: 12px; background: rgba(0, 136, 204, 0.1); border-radius: 8px; border-left: 4px solid #0088cc;">
-                        <p style="font-size: 0.85rem; margin: 0;">
-                            <strong>⚠️ Важно:</strong> Предпочитаем письменное общение через Telegram для точной фиксации заявок.
-                        </p>
-                    </div>
                 </div>
-                
-                <!-- КНОПКИ МЕССЕНДЖЕРОВ -->
-                <div class="footer-section" style="text-align: center;">
-                    <h3>Быстрая связь</h3>
-                    <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 15px;">
-                        <a href="https://max.ru/id3019008619_bot" class="contact-max-button" target="_blank" rel="noopener">Написать в MAX</a>
-                        <a href="https://t.me/+79650099647" class="btn" style="background: white; color: #2c5aa0; border: 2px solid #2c5aa0; border-radius: 50px; padding: 10px 20px; font-size: 0.9rem; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
-                            <i class="fab fa-telegram"></i> Telegram
-                        </a>
-                        <span class="contact-number"><span class="number-text">+7 (965) 009-96-47</span><a class="number-dial" href="tel:+79650099647">+7 (965) 009-96-47</a></span>
+
+                <div class="footer-section">
+                    <h3>Написать нам</h3>
+                    <div class="contact-actions footer-contact-actions">
                         <a href="mailto:matservice@yandex.ru?subject=%D0%9E%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0" class="contact-email-button"><i class="fas fa-envelope" aria-hidden="true"></i> Написать на почту</a>
+                        <a href="https://max.ru/id3019008619_bot" class="contact-max-button">Написать в MAX</a>
+                        <a href="https://t.me/+79650099647" class="contact-telegram-button"><i class="fab fa-telegram" aria-hidden="true"></i> Написать в Telegram</a>
                     </div>
                 </div>
-                
+
                 <!-- Регионы работы (ПОЛНЫЙ СПИСОК) -->
                 <div class="footer-section" id="regions">
                     <h3>Регионы работы</h3>
@@ -318,9 +295,9 @@
 
     <!-- ============ ПЛАВАЮЩИЕ ЭЛЕМЕНТЫ ============ -->
     <div class="telegram-float">
-        <a href="https://t.me/+79650099647" class="telegram-link" data-consent-required aria-label="Написать в Telegram">
-            <i class="fab fa-telegram"></i>
-            <span>Написать в Telegram</span>
+        <a href="/#contacts" class="telegram-link" aria-label="Способы связи с МИРУМ">
+            <i class="fas fa-comment-dots" aria-hidden="true"></i>
+            <span>Связаться с нами</span>
         </a>
     </div>
 
@@ -405,6 +382,7 @@
             <meta itemprop="longitude" content="37.5994">
         </span>
         <span itemprop="sameAs" content="https://t.me/+79650099647"></span>
+        <link itemprop="sameAs" href="https://vk.ru/club244061010">
         <span itemprop="sameAs" content="https://www.avito.ru/brands/21b68ab1889c8e24497a2089e18e2a13"></span>
         <span itemprop="areaServed" itemscope itemtype="https://schema.org/Country">
             <span itemprop="name">Россия</span>

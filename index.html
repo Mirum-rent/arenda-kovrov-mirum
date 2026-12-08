@@ -143,6 +143,20 @@
             transform: translateY(-2px);
         }
         
+        .share-max {
+            background: #4147b7;
+            color: white;
+        }
+
+        .share-max:hover {
+            background: #343994;
+        }
+
+        .share-btn:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: -4px;
+        }
+
         .share-telegram {
             background: #0088cc;
             color: white;
@@ -403,15 +417,8 @@
                 max-width: 280px;
             }
             
-            .share-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-            
             .share-btn {
-                width: 100%;
-                max-width: 200px;
-                justify-content: center;
+                padding-inline: 14px;
             }
             
             .carousel-container {
@@ -450,7 +457,7 @@
                 "url": "https://arenda-kovrov-mirum.ru/",
                 "logo": "https://arenda-kovrov-mirum.ru/img/logo.png",
                 "foundingDate": "2009",
-                "sameAs": ["https://www.avito.ru/brands/21b68ab1889c8e24497a2089e18e2a13"],
+                "sameAs": ["https://www.avito.ru/brands/21b68ab1889c8e24497a2089e18e2a13", "https://vk.ru/club244061010"],
                 "address": {
                     "@type": "PostalAddress",
                     "streetAddress": "ул. Сущёвская, 27с2",
@@ -518,10 +525,12 @@
                     <a href="/calculator.html" class="btn" style="font-size: 1.1rem; padding: 15px 30px; border-radius: 50px; background: #2c5aa0; color: white;">
                         <i class="fas fa-calculator"></i> Рассчитать аренду ковров
                     </a>
-                    <a href="https://t.me/+79650099647" class="btn" style="font-size: 1.1rem; padding: 15px 30px; border-radius: 50px; background: white; color: #2c5aa0; border: 2px solid #2c5aa0;" data-consent-required>
-                        <i class="fab fa-telegram"></i> Telegram
-                    </a>
-                    <span class="contact-number"><span class="number-text">+7 (965) 009-96-47</span><a class="number-dial" href="tel:+79650099647">+7 (965) 009-96-47</a></span>
+                    <div class="contact-actions">
+                        <a href="mailto:matservice@yandex.ru?subject=%D0%9E%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0" class="contact-email-button"><i class="fas fa-envelope" aria-hidden="true"></i> Написать на почту</a>
+                        <a href="https://max.ru/id3019008619_bot" class="contact-max-button">Написать в MAX</a>
+                        <a href="https://t.me/+79650099647" class="contact-telegram-button" data-consent-required><i class="fab fa-telegram" aria-hidden="true"></i> Написать в Telegram</a>
+                        <a href="tel:+79650099647" class="contact-phone-link">+7 (965) 009-96-47</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -530,15 +539,12 @@
         <section class="share-section">
             <div class="container">
                 <div class="share-title">
-                    <i class="fas fa-share-alt"></i> Поделиться сайтом:
+                    <i class="fas fa-share-alt" aria-hidden="true"></i> Поделиться сайтом:
                 </div>
                 <div class="share-buttons">
-                    <button class="share-btn share-telegram" onclick="shareToTelegram()">
-                        <i class="fab fa-telegram"></i> Telegram
-                    </button>
-                    <button class="share-btn share-vk" onclick="shareToVK()">
-                        <i class="fab fa-vk"></i> VK
-                    </button>
+                    <a href="https://max.ru/:share?text=https%3A%2F%2Farenda-kovrov-mirum.ru%2F" class="share-btn share-max" target="_blank" rel="noopener" aria-label="Поделиться сайтом в MAX">MAX</a>
+                    <a href="https://t.me/share/url?url=https%3A%2F%2Farenda-kovrov-mirum.ru%2F" class="share-btn share-telegram" target="_blank" rel="noopener" aria-label="Поделиться сайтом в Telegram"><i class="fab fa-telegram" aria-hidden="true"></i> Telegram</a>
+                    <a href="https://vk.com/share.php?url=https%3A%2F%2Farenda-kovrov-mirum.ru%2F" class="share-btn share-vk" target="_blank" rel="noopener" aria-label="Поделиться сайтом во ВКонтакте"><i class="fab fa-vk" aria-hidden="true"></i> ВК</a>
                 </div>
             </div>
         </section>
@@ -687,13 +693,11 @@
             <div class="container">
                 <h2 style="color: white; margin-bottom: 20px;">Нужна консультация?</h2>
                 <p style="color: rgba(255,255,255,0.9); max-width: 600px; margin: 0 auto 30px;">Напишите в MAX, Telegram или на почту. Ответим на вопросы и подготовим предложение для вашего объекта.</p>
-                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
-                    <a href="https://max.ru/id3019008619_bot" class="contact-max-button" target="_blank" rel="noopener">Написать в MAX</a>
-                    <a href="https://t.me/+79650099647" class="btn btn-primary" style="background: white; color: #2c5aa0; font-size: 1.1rem; padding: 15px 30px; border-radius: 50px;">
-                        <i class="fab fa-telegram"></i> Telegram
-                    </a>
-                    <span class="contact-number"><span class="number-text">+7 (965) 009-96-47</span><a class="number-dial" href="tel:+79650099647">+7 (965) 009-96-47</a></span>
+                <div class="contact-actions">
                     <a href="mailto:matservice@yandex.ru?subject=%D0%9E%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0" class="contact-email-button"><i class="fas fa-envelope" aria-hidden="true"></i> Написать на почту</a>
+                    <a href="https://max.ru/id3019008619_bot" class="contact-max-button">Написать в MAX</a>
+                    <a href="https://t.me/+79650099647" class="contact-telegram-button"><i class="fab fa-telegram" aria-hidden="true"></i> Написать в Telegram</a>
+                    <a href="tel:+79650099647" class="contact-phone-link">+7 (965) 009-96-47</a>
                 </div>
                 <p class="home-contact-address"><a href="mailto:matservice@yandex.ru?subject=%D0%9E%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0" class="contact-email-address">matservice@yandex.ru</a></p>
             </div>
@@ -840,23 +844,6 @@
                 }
             }
         ];
-        
-        // Функции для кнопок "Поделиться"
-        function shareToTelegram() {
-            const url = encodeURIComponent(window.location.href);
-            const title = encodeURIComponent(document.title);
-            window.open(`https://t.me/share/url?url=${url}&text=${title}`, '_blank', 'width=600,height=400');
-        }
-        
-        
-        function shareToVK() {
-            const url = encodeURIComponent(window.location.href);
-            const title = encodeURIComponent(document.title);
-            window.open(`https://vk.com/share.php?url=${url}&title=${title}`, '_blank', 'width=600,height=400');
-        }
-        
-        window.shareToTelegram = shareToTelegram;
-        window.shareToVK = shareToVK;
     </script>
 
     <!-- Скрипт для карусели и отзывов -->

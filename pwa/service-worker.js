@@ -1,5 +1,5 @@
 // service-worker.js для PWA приложения МИРУМ
-const CACHE_NAME = 'mirum-calculator-pwa-v9-2026-12-07';
+const CACHE_NAME = 'mirum-calculator-pwa-v10-2026-12-08';
 const urlsToCache = [
   '/pwa/mirum-pwa.html',
   '/js/rental-prices.js',

@@ -634,11 +634,10 @@
             
             <!-- Кнопки связи в хедере -->
             <div class="header-contacts">
-                <a href="https://t.me/+79650099647" class="btn-telegram header-btn" data-consent-required aria-label="Написать в Telegram">
-                    <i class="fab fa-telegram"></i> Telegram
-                </a>
-                <span class="contact-number"><span class="number-text">+7 (965) 009-96-47</span><a class="number-dial" href="tel:+79650099647">+7 (965) 009-96-47</a></span>
-                <a href="mailto:matservice@yandex.ru?subject=%D0%9E%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0" class="header-btn contact-email-button" aria-label="Написать на почту МИРУМ">Почта</a>
+                <a href="mailto:matservice@yandex.ru?subject=%D0%9E%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0" class="header-btn contact-email-button" aria-label="Написать на почту"><i class="fas fa-envelope" aria-hidden="true"></i> Почта</a>
+                <a href="https://max.ru/id3019008619_bot" class="header-btn contact-max-button" aria-label="Написать в MAX">MAX</a>
+                <a href="https://t.me/+79650099647" class="header-btn contact-telegram-button" data-consent-required aria-label="Написать в Telegram"><i class="fab fa-telegram" aria-hidden="true"></i> Telegram</a>
+                <a href="tel:+79650099647" class="contact-phone-link">+7 (965) 009-96-47</a>
                 <a href="https://www.avito.ru/brands/21b68ab1889c8e24497a2089e18e2a13" 
                    class="btn btn-avito header-btn" 
                    target="_blank"
@@ -649,7 +648,10 @@
             </div>
             
             <!-- Мобильное меню-бургер -->
-            <a href="mailto:matservice@yandex.ru?subject=%D0%9E%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0" class="mobile-header-email contact-email-button" aria-label="Написать на почту МИРУМ"><i class="fas fa-envelope" aria-hidden="true"></i> Почта</a>
+            <div class="mobile-header-contacts">
+                <a href="mailto:matservice@yandex.ru?subject=%D0%9E%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0" class="contact-email-button" aria-label="Написать на почту"><i class="fas fa-envelope" aria-hidden="true"></i> Почта</a>
+                <a href="https://max.ru/id3019008619_bot" class="contact-max-button" aria-label="Написать в MAX">MAX</a>
+            </div>
             <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Открыть меню" aria-expanded="false">
                 <span></span>
                 <span></span>
@@ -683,11 +685,10 @@
             
             <!-- Контакты в мобильном меню -->
             <div class="mobile-contacts">
-                <a href="https://t.me/+79650099647" class="btn-telegram" data-consent-required>
-                    <i class="fab fa-telegram"></i> Написать в Telegram
-                </a>
-                <span class="contact-number"><span class="number-text">+7 (965) 009-96-47</span><a class="number-dial" href="tel:+79650099647">+7 (965) 009-96-47</a></span>
                 <a href="mailto:matservice@yandex.ru?subject=%D0%9E%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0" class="contact-email-button"><i class="fas fa-envelope" aria-hidden="true"></i> Написать на почту</a>
+                <a href="https://max.ru/id3019008619_bot" class="contact-max-button">Написать в MAX</a>
+                <a href="https://t.me/+79650099647" class="contact-telegram-button" data-consent-required><i class="fab fa-telegram" aria-hidden="true"></i> Написать в Telegram</a>
+                <a href="tel:+79650099647" class="contact-phone-link">+7 (965) 009-96-47</a>
                 <a href="https://www.avito.ru/brands/21b68ab1889c8e24497a2089e18e2a13" 
                    class="btn btn-avito"
                    target="_blank"

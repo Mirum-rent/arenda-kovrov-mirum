@@ -1,0 +1,261 @@
+.rental-chat {
+    position: fixed;
+    inset: auto max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) auto;
+    width: min(460px, calc(100vw - 32px));
+    height: min(660px, calc(100dvh - 32px));
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    color: #233649;
+    background: #fff;
+    border: 1px solid #c9d6e5;
+    border-radius: 16px;
+    box-shadow: 0 16px 48px rgb(22 44 71 / 22%);
+    line-height: 1.45;
+}
+
+.rental-chat[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.rental-chat::backdrop {
+    background: rgb(16 34 55 / 32%);
+}
+
+.rental-chat [hidden] {
+    display: none !important;
+}
+
+.rental-chat__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex: none;
+    padding: 10px 14px 10px 18px;
+    color: #fff;
+    background: #2c5aa0;
+}
+
+.rental-chat .rental-chat__header h2 {
+    margin: 0;
+    color: inherit;
+    font-size: 1.025rem;
+    text-align: left;
+}
+
+.rental-chat__close,
+.rental-chat__primary,
+.rental-chat__action,
+.rental-chat__operator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 6px 12px;
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 8px;
+}
+
+.rental-chat__close {
+    flex: 0 0 44px;
+    padding: 0;
+    color: #fff;
+    background: rgb(255 255 255 / 13%);
+    font-size: 1.6rem;
+}
+
+.rental-chat__body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 16px;
+    background: #f5f8fc;
+}
+
+.rental-chat__messages {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rental-chat__message {
+    align-self: flex-start;
+    max-width: 94%;
+    padding: 10px 12px;
+    border: 1px solid #e1e9f2;
+    background: #fff;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.rental-chat__message[data-role="customer"] {
+    align-self: flex-end;
+    background: #e7f0ff;
+    border-color: #d7e5fb;
+}
+
+.rental-chat__message strong {
+    display: block;
+    font-size: .79rem;
+    color: #365578;
+}
+
+.rental-chat__message p {
+    margin: 3px 0 0;
+    font-size: .94rem;
+    white-space: pre-wrap;
+}
+
+.rental-chat__actions,
+.rental-chat__suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.rental-chat__suggestions {
+    margin-top: 12px;
+}
+
+.rental-chat__primary {
+    color: #fff;
+    background: #2c5aa0;
+}
+
+.rental-chat__primary:hover {
+    background: #21497f;
+}
+
+.rental-chat__primary:disabled {
+    cursor: default;
+    opacity: .65;
+}
+
+.rental-chat__action,
+.rental-chat__operator {
+    color: #245087;
+    border-color: #a7bdd7;
+    background: #fff;
+}
+
+.rental-chat__action:hover,
+.rental-chat__operator:hover {
+    color: #193d6a;
+    background: #edf3fa;
+}
+
+.rental-chat__compose {
+    flex: none;
+    padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+    border-top: 1px solid #dfe8f3;
+}
+
+.rental-chat__compose-row {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.rental-chat label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: .9rem;
+}
+
+.rental-chat :is(input:not([type="checkbox"]):not([type="radio"]), textarea) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 3px 0 0;
+    padding: 8px 10px;
+    font: inherit;
+    color: inherit;
+    background: #fff;
+    border: 1px solid #a7bdd7;
+    border-radius: 8px;
+}
+
+.rental-chat textarea {
+    resize: vertical;
+}
+
+.rental-chat__compose textarea {
+    flex: 1;
+    max-height: 140px;
+    margin: 0;
+}
+
+.rental-chat__handoff,
+.rental-chat__transfer {
+    margin-top: 12px;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #dfe8f3;
+    border-radius: 10px;
+}
+
+.rental-chat :is(.rental-chat__handoff, .rental-chat__transfer) h3 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+}
+
+.rental-chat :is(.rental-chat__handoff, .rental-chat__transfer) p,
+.rental-chat__transfer details {
+    margin: 7px 0;
+    font-size: .9rem;
+}
+
+.rental-chat__handoff label + label {
+    margin-top: 8px;
+}
+
+.rental-chat__handoff fieldset {
+    display: flex;
+    gap: 14px;
+    margin: 12px 0;
+    padding: 0;
+    border: 0;
+}
+
+.rental-chat__handoff fieldset label {
+    margin: 4px 0 0;
+}
+
+.rental-chat__handoff legend {
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.rental-chat .rental-chat__consent {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.rental-chat :focus-visible {
+    outline: 2px solid #1476ce;
+    outline-offset: 2px;
+}
+
+@media (max-width: 500px) {
+    .rental-chat {
+        inset: auto 8px max(8px, env(safe-area-inset-bottom)) 8px;
+        width: auto;
+        height: min(680px, calc(100dvh - 16px));
+    }
+
+    .rental-chat__body {
+        padding: 12px;
+    }
+}

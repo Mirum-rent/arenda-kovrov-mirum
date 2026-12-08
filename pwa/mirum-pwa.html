@@ -734,6 +734,15 @@
             transform: translateY(-2px);
         }
         
+        .btn-max {
+            background: #4147b7;
+            color: white;
+        }
+
+        .btn-max:hover {
+            background: #343994;
+        }
+
         .btn-email {
             background: #d44638;
             color: white;
@@ -875,6 +884,7 @@
         }
         
         .contact-icon.telegram { color: #0088cc; }
+        .contact-icon.max { color: #b7b9ff; }
         .contact-icon.phone { color: #1abc9c; }
         .contact-icon.email { color: #d44638; }
         .contact-icon.site { color: #9b59b6; }
@@ -1119,12 +1129,6 @@
             }
         }
     
-.contact-number { display: inline-block; white-space: nowrap; }
-.contact-number .number-dial { display: none; }
-@media (hover: none) and (pointer: coarse), (max-width: 767px) {
-    .contact-number .number-text { display: none; }
-    .contact-number .number-dial { display: inline; color: inherit; }
-}
 </style>
     
     <!-- Иконки Font Awesome -->
@@ -1460,7 +1464,7 @@
                         <li><strong>Замена при износе</strong> - бесплатно меняем изношенные ковры</li>
                         <li><strong>Полный пакет документов</strong> - договор, акты, счета для бухгалтерии</li>
                         <li><strong>Гибкий график</strong> - подстроимся под ваш режим работы</li>
-                        <li><strong>Круглосуточная поддержка</strong> - всегда на связи в Telegram</li>
+                        <li><strong>Консультации</strong> — по почте, в MAX и Telegram</li>
                     </ul>
                 </div>
             </div>
@@ -1478,21 +1482,25 @@
                 
                 <div class="footer-contacts">
                     <div class="contact-item">
-                        <i class="fab fa-telegram contact-icon telegram"></i>
-                        <div class="contact-label">Telegram</div>
-                        <a class="contact-value" href="https://t.me/+79650099647">Telegram</a>
+                        <i class="fas fa-envelope contact-icon email" aria-hidden="true"></i>
+                        <div class="contact-label">matservice@yandex.ru</div>
+                        <a class="contact-value" href="mailto:matservice@yandex.ru?subject=%D0%9E%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0">Написать на почту</a>
                     </div>
-                    
+
                     <div class="contact-item">
-                        <i class="fas fa-phone contact-icon phone"></i>
+                        <i class="fas fa-comment-dots contact-icon max" aria-hidden="true"></i>
+                        <a class="contact-value" href="https://max.ru/id3019008619_bot">Написать в MAX</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fab fa-telegram contact-icon telegram" aria-hidden="true"></i>
+                        <a class="contact-value" href="https://t.me/+79650099647">Написать в Telegram</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-phone contact-icon phone" aria-hidden="true"></i>
                         <div class="contact-label">Телефон</div>
-                        <div class="contact-value"><span class="contact-number"><span class="number-text">+7 (965) 009-96-47</span><a class="number-dial" href="tel:+79650099647">+7 (965) 009-96-47</a></span></div>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <i class="fas fa-envelope contact-icon" aria-hidden="true"></i>
-                        <div class="contact-label">Электронная почта</div>
-                        <a class="contact-value" href="mailto:matservice@yandex.ru?subject=%D0%9E%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0">matservice@yandex.ru</a>
+                        <a class="contact-value" href="tel:+79650099647">+7 (965) 009-96-47</a>
                     </div>
 
                     <div class="contact-item">
@@ -2679,6 +2687,8 @@ Object.assign(priceData, window.rentalPrices);
                     </div>
                     
                     <div class="action-buttons">
+                        <a class="btn btn-email" href="mailto:matservice@yandex.ru?subject=%D0%9E%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0"><i class="fas fa-envelope" aria-hidden="true"></i> Написать на почту</a>
+                        <a class="btn btn-max" href="https://max.ru/id3019008619_bot">Написать в MAX</a>
                         <button class="btn btn-telegram" id="sendToTelegram">
                             <i class="fab fa-telegram"></i> Отправить в Telegram
                         </button>

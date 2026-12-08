@@ -1575,8 +1575,21 @@ section {
 
 
 /* Кнопки связи в шапке, контактах и подвале. */
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .65rem;
+}
+
+.footer-contact-actions {
+    justify-content: start;
+}
+
 .contact-email-button,
 .contact-max-button,
+.contact-telegram-button,
 .contact-item .contact-max-button {
     display: inline-flex;
     align-items: center;
@@ -1590,20 +1603,94 @@ section {
     color: #23497f;
     font-weight: 600;
     line-height: 1.25;
+    text-align: center;
     text-decoration: none;
 }
 
+.contact-max-button,
+.contact-item .contact-max-button {
+    border-color: #4147b7;
+    background: #4147b7;
+    color: #fff;
+}
+
 .contact-email-button:hover,
-.contact-max-button:hover,
-.contact-item .contact-max-button:hover {
+.contact-telegram-button:hover {
     background: #eef4fa;
     color: #193b6a;
 }
 
-.header-contacts .header-btn.contact-email-button {
+.contact-max-button:hover,
+.contact-item .contact-max-button:hover {
+    background: #343994;
+    color: #fff;
+}
+
+.contact-phone-link {
+    color: inherit;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-underline-offset: .15em;
+}
+
+.contact-actions .contact-phone-link,
+.header-contacts .contact-phone-link,
+.mobile-contacts .contact-phone-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-inline: .5rem;
+}
+
+.header-contacts .contact-phone-link {
+    font-size: .85rem;
+}
+
+.header-contacts .header-btn {
     min-width: 0 !important;
     padding-inline: .5rem !important;
+    line-height: 1.25;
+}
+
+.header-contacts .header-btn.contact-email-button,
+.header-contacts .header-btn.contact-telegram-button {
     border-color: #2c5aa0;
+}
+
+.header-contacts .header-btn.contact-max-button {
+    border-color: #4147b7;
+}
+
+.mobile-contacts .contact-phone-link {
+    color: var(--primary-color);
+}
+
+:is(.contact-email-button, .contact-max-button, .contact-telegram-button, .contact-phone-link):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+}
+
+.contact-phone-link:focus-visible {
+    outline-offset: 3px;
+}
+
+@media (min-width: 769px) and (max-width: 1050px) {
+    .desktop-nav {
+        margin-inline: .65rem;
+    }
+
+    .nav-links {
+        gap: .35rem .65rem;
+    }
+
+    .logo img {
+        width: 115px;
+    }
+
+    .header-contacts {
+        gap: .35rem;
+    }
 }
 
 .contact-email-address {
@@ -1619,7 +1706,7 @@ section {
     color: #fff;
 }
 
-.mobile-header-email {
+.mobile-header-contacts {
     display: none;
 }
 
@@ -1634,9 +1721,20 @@ section {
 }
 
 @media (max-width: 768px) {
-    .mobile-header-email {
-        display: inline-flex;
+    .mobile-header-contacts {
+        display: flex;
+        align-items: center;
+        gap: .35rem;
         margin-left: auto;
-        padding-inline: .5rem;
+    }
+
+    .mobile-header-contacts a {
+        min-width: 44px;
+        padding-inline: .4rem;
+        font-size: .875rem;
+    }
+
+    .footer-contact-actions {
+        justify-content: center;
     }
 }
