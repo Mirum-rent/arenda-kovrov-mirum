@@ -1,12 +1,30 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
   <channel>
     <title>Блог МИРУМ</title>
     <link>https://arenda-kovrov-mirum.ru/blog.html</link>
     <description>Практические материалы об аренде ковров, материалах, чистке и обслуживании объектов.</description>
     <language>ru</language>
-    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0300</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 07:00:00 +0300</lastBuildDate>
     <atom:link href="https://arenda-kovrov-mirum.ru/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Как подобрать грязезащитные ковры на зиму</title>
+      <link>https://arenda-kovrov-mirum.ru/articles/kovry-dlya-vhoda-zimoy.html</link>
+      <guid>https://arenda-kovrov-mirum.ru/articles/kovry-dlya-vhoda-zimoy.html</guid>
+      <description>Где разместить ковёр и как подобрать размер, если с улицы заносят снег и талую воду.</description>
+      <category>Аренда ковров</category>
+      <pubDate>Tue, 08 Dec 2026 07:00:00 +0300</pubDate>
+      <dc:creator>ООО «МИРУМ»</dc:creator>
+      <media:content url="https://arenda-kovrov-mirum.ru/img/blog/selection.webp" medium="image" type="image/webp" />
+      <content:encoded>&lt;p&gt;&lt;img src="https://arenda-kovrov-mirum.ru/img/blog/selection.webp" alt="Тёмный входной ковёр у стеклянной двери, за которой виден снег"&gt;&lt;/p&gt;
+&lt;p&gt;Посмотрите, что остаётся на полу у входа к середине дня. Если там лежит снег и крупная крошка, сначала нужна поверхность, которая снимает их с подошвы. Для талой воды предусмотрите отдельный ковёр внутри.&lt;/p&gt;
+&lt;p&gt;В Москве при расчёте аренды начните с замера прохода и зазора под дверью. Проверьте, чтобы люди ступали на ковёр по пути в здание и чтобы край не попадал под створку.&lt;/p&gt;
+&lt;p&gt;Через несколько рабочих дней осмотрите пол сразу за ковром. Если до очередной замены за ним регулярно появляются мокрые следы, попробуйте увеличить длину рабочей зоны или изменить график обслуживания.&lt;/p&gt;
+&lt;h2&gt;Источники&lt;/h2&gt;
+&lt;ul&gt;&lt;li&gt;&lt;a href="https://www.epa.gov/sites/default/files/2021-05/documents/epa-oria_multifamilyprotocols_2021_final_508.pdf#page=59"&gt;EPA: схемы грязезащиты входов и осмотр покрытия&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://arenda-kovrov-mirum.ru/arenda-kovrov.html"&gt;Условия аренды ковров МИРУМ&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;&lt;a href="https://arenda-kovrov-mirum.ru/articles/kovry-dlya-vhoda-zimoy.html"&gt;Читать на сайте МИРУМ&lt;/a&gt;&lt;/p&gt;</content:encoded>
+    </item>
     <item>
       <title>Ковры для двух входов: как рассчитать аренду</title>
       <link>https://arenda-kovrov-mirum.ru/articles/kovry-dlya-dvuh-vhodov.html</link>
