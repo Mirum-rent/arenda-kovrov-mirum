@@ -5,8 +5,26 @@
     <link>https://arenda-kovrov-mirum.ru/blog.html</link>
     <description>Практические материалы об аренде ковров, материалах, чистке и обслуживании объектов.</description>
     <language>ru</language>
-    <lastBuildDate>Tue, 29 Dec 2026 07:00:00 +0300</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 18:00:00 +0300</lastBuildDate>
     <atom:link href="https://arenda-kovrov-mirum.ru/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Как сравнить два режима ухода за входной группой</title>
+      <link>https://arenda-kovrov-mirum.ru/articles/kak-sravnit-dva-grafika-uborki.html</link>
+      <guid>https://arenda-kovrov-mirum.ru/articles/kak-sravnit-dva-grafika-uborki.html</guid>
+      <description>Простой способ записывать состояние пола и оценивать работу ковра и уборки.</description>
+      <category>Чистка</category>
+      <pubDate>Tue, 29 Dec 2026 18:00:00 +0300</pubDate>
+      <dc:creator>ООО «МИРУМ»</dc:creator>
+      <media:content url="https://arenda-kovrov-mirum.ru/img/blog/cleaning.webp" medium="image" type="image/webp" />
+      <content:encoded>&lt;p&gt;&lt;img src="https://arenda-kovrov-mirum.ru/img/blog/cleaning.webp" alt="Насадка для удаления воды с ворса грязезащитного ковра"&gt;&lt;/p&gt;
+&lt;p&gt;Выберите одну контрольную точку на полу за ковром и фотографируйте её каждый день примерно в одно время. Отмечайте состояние погоды и недавнюю влажную уборку.&lt;/p&gt;
+&lt;p&gt;Если сравниваете два графика, оставьте сам ковёр на том же месте. Удобно фиксировать частоту протирки пола и число замечаний персонала.&lt;/p&gt;
+&lt;p&gt;В конце срока посмотрите, при каком режиме участок дольше оставался сухим и когда ковёр нужно было обслуживать раньше. Учитывайте перемены в потоке людей.&lt;/p&gt;
+&lt;h2&gt;Источники&lt;/h2&gt;
+&lt;ul&gt;&lt;li&gt;&lt;a href="https://www.epa.gov/sites/default/files/2021-05/documents/epa-oria_multifamilyprotocols_2021_final_508.pdf#page=59"&gt;EPA: схемы грязезащиты входов и осмотр покрытия&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://carpet-rug.org/carpet-for-business/cleaning-and-maintenance/"&gt;The Carpet and Rug Institute: чистка ковролина и ковров&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;&lt;a href="https://arenda-kovrov-mirum.ru/articles/kak-sravnit-dva-grafika-uborki.html"&gt;Читать на сайте МИРУМ&lt;/a&gt;&lt;/p&gt;</content:encoded>
+    </item>
     <item>
       <title>График замены ковров при разной нагрузке по дням</title>
       <link>https://arenda-kovrov-mirum.ru/articles/kover-dlya-dvuh-rezhimov-poseshchaemosti.html</link>
